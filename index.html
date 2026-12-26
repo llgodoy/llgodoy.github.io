@@ -8,6 +8,7 @@
 
 
 <title>Lucas L. Godoy | Research</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <meta name="description" content="Explore Lucas Lorena Godoy’s research on mite taxonomy and soil ecology, including publications, conference presentations and academic background.">
 <meta name="author" content="Lucas Lorena Godoy">
@@ -1355,7 +1356,7 @@ body:not(.full) :is(#filterBar,.resultRow){display:none}
 #notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;border-radius:14px;background:var(--forest);color:var(--paper);font-size:14px;box-shadow:0 6px 25px #0002;z-index:50}
 #notice:not(:empty){padding:12px 20px}
 #toTop{position:fixed;right:16px;bottom:22px;z-index:12;width:42px;height:42px;background:var(--forest);color:var(--paper);box-shadow:0 2px 12px #0002}
-#toTop svg{transform:rotate(-90deg)}
+#toTop{display:grid;place-items:center;gap:0;padding:0}#toTop[hidden]{display:none}#toTop svg{display:block;width:20px;height:20px;transform:rotate(-90deg)}
 #refDialog{width:min(510px,92vw);padding:24px;background:var(--sheet);color:var(--forest);border:1px solid var(--edge);border-radius:16px}
 #refDialog::backdrop{background:#102a25aa}
 #refDialog textarea{width:100%;min-height:180px;font:16px/1.55 Georgia;color:inherit;background:var(--paper);border:1px solid var(--edge);padding:12px;resize:vertical;margin:14px 0}
@@ -3691,7 +3692,7 @@ window.addEventListener('hashchange',()=>{if(reader.open)reader.close()});</scri
  let timer;
  function toast(v){notice.textContent=v;clearTimeout(timer);timer=setTimeout(()=>notice.textContent='',2600)}
  const topBtn=button('','arrow','qbtn',()=>{window.scrollTo(0,0);get('header .brand').focus({preventScroll:true})});
- topBtn.id='toTop';topBtn.setAttribute('aria-label','Back to top');document.body.append(topBtn);
+ topBtn.querySelector('span').remove();topBtn.id='toTop';topBtn.setAttribute('aria-label','Back to top');document.body.append(topBtn);
  const scrollState=()=>topBtn.hidden=scrollY<620;scrollState();window.addEventListener('scroll',scrollState,{passive:true});
  document.querySelectorAll('header a,footer a').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)window.scrollTo(0,0)}));
  const mail=button('','copy','qbtn',async()=>{const text=get('.homeContact a').textContent.trim();try{await navigator.clipboard.writeText(text);toast('Email address copied')}catch{prompt('Copy email address',text)}});
