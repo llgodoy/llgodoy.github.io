@@ -1157,13 +1157,8 @@ html.dark{color-scheme:dark;--bg:#101d1b;--surface:#182a26;--raised:#233c34;--li
 </style><style>#events{--speaker:#a35a50;--abstract:#8f9f71;--coast:#99aca2;--maprule:#cbd8cd;--maphead:#e6ede3;--mapbg:#fffef9;--maptext:#456455}
 .dark #events{--speaker:#db8675;--abstract:#8f9f71;--coast:#59756a;--maprule:var(--line);--maphead:var(--raised);--mapbg:#12241f;--maptext:var(--muted)}
 .eventTop{display:grid;grid-template-columns:1fr min(27%,236px);gap:0 18px;align-items:center}
-.eventTop .heading{padding-bottom:14px}
+.eventTop .heading{padding-bottom:0}
 .eventTop .categories{grid-column:1}
-#mapLaunch{grid-area:1/2/3/3;cursor:zoom-in;position:relative;border-radius:15px;overflow:hidden;border:1px solid var(--maprule);background:var(--mapbg);padding:7px;display:grid;place-items:center;color:inherit}
-#mapLaunch:hover,#mapLaunch:focus-visible{border-color:var(--speaker);box-shadow:0 3px 10px #0b201514}
-#mapLaunch .world{width:95%;stroke-width:1.9;pointer-events:none}
-#mapLaunch path{pointer-events:none!important}
-#mapLaunch .expandMap{position:absolute;right:5px;bottom:5px;width:24px;height:24px;border-radius:50%;background:var(--maphead);padding:5px;stroke:currentColor}
 #eventAtlas{color:inherit;background:var(--mapbg);border:1px solid var(--maprule);border-radius:16px;margin:auto;width:min(94vw,960px);max-width:94vw;max-height:92dvh;padding:0 0 12px;overflow:auto}
 #eventAtlas::backdrop{background:#071e1bc2;backdrop-filter:blur(4px)}
 body:has(#eventAtlas[open]){overflow:hidden}
@@ -1177,15 +1172,11 @@ body:has(#eventAtlas[open]){overflow:hidden}
 #mapDetail li::marker{color:var(--speaker)}
 #mapDetail div{font-size:13px;color:var(--maptext)}
 @media(max-width:800px){
- #mapLaunch{grid-row:1}
  .eventTop .categories{grid-column:1/-1;margin-top:12px}
  .eventTop .heading{padding-bottom:0}
 }
 @media(max-width:550px){
  .eventTop{grid-template-columns:1fr 32%;gap:0 6px}
- #mapLaunch{padding:3px;border-radius:10px}
- #mapLaunch .world{stroke-width:3}
- #mapLaunch .expandMap{width:16px;height:16px;right:1px;bottom:1px;padding:3px}
  #events .eventTop .heading{gap:6px;flex-wrap:wrap}
  #events .eventTop #event-year{padding:7px 6px;font-size:13px}
 }
@@ -1262,7 +1253,6 @@ header nav{font-size:16px}
 #events .eventTop .categories{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
 #events .categories button,#events .categories #event-year{white-space:nowrap;min-height:40px;padding:9px 13px;font-size:14px}
 @media(max-width:1000px){
- #mapLaunch{grid-row:1}
  #events .eventTop .categories{grid-column:1/-1;margin-top:12px}
  .eventTop .heading{padding-bottom:0}
 }
@@ -1343,21 +1333,13 @@ header nav a[aria-current=page]:after,header nav a:hover:after{transform:scaleX(
 body:not(.full) :is(#filterBar,.resultRow){display:none}
 #filterBar .filterShelf{font-size:14px;border:1px solid var(--edge);padding:7px 14px}
 #filterBar [aria-pressed=true]{background:#205749;color:#fff}
-#savedOnly{margin-left:auto}
+#bookSearch #savedOnly{display:flex;align-items:center;gap:5px;white-space:nowrap;color:var(--forest);border:1px solid var(--edge);padding:9px;border-radius:18px;background:var(--sheet);cursor:pointer}#bookSearch #savedOnly[aria-pressed=true]{background:var(--forest);color:var(--sheet)} #library .resultRow #filterBar{display:flex;margin:0} #library .resultRow #savedOnly{padding:6px 9px;margin:0}
 .resultRow{color:var(--dim);gap:6px 12px;margin:10px 0 0}
 #count{color:inherit;margin:0;flex:1}
 .resultRow .qtext{font-size:13px}
 .full #library .yearBlock{margin-top:12px}
 .eventLookup{margin-top:18px;align-items:center}
 .eventLookup .qtext{padding:6px}
-@media(max-width:480px){
- #controls input::placeholder,#events .eventLookup input::placeholder{font-size:clamp(12px,3.43vw,15px);letter-spacing:-.015em}
- #controls input:placeholder-shown::-webkit-search-cancel-button,#events .eventLookup input:placeholder-shown::-webkit-search-cancel-button{display:none}
-}
-@media(max-width:359px){
- body #controls input,#events .eventLookup input{padding-inline:6px}
- body #controls select,body #events .eventLookup #event-year{font-size:13px;padding-inline:3px}
-}
 #events #event-status{margin:12px 0 0;color:var(--dim);font-size:14px}
 #events #event-status:empty{display:none}
 #events .yearBlock{margin-top:16px}
@@ -1537,6 +1519,21 @@ header #browse-books[aria-current=page]{box-shadow:0 0 0 2px var(--paper),0 0 0 
 .yearSwitch[aria-expanded=false]:after{transform:rotate(-45deg);margin-top:0}
 .yearSwitch:hover{background:#6992761a}
 .full .yearBlock.folded .year{border-radius:14px}
+#events .yearBlock article h4{margin-top:0}
+#events .yearBlock .eventDate{font:400 14px/1.55 Arial,sans-serif;letter-spacing:0;color:var(--burnt);margin:0;white-space:nowrap}
+#events .eventMeta{display:flex;align-items:baseline;gap:12px;margin-top:6px}
+#events .eventMeta details{min-width:0;margin:0}
+#events .eventMeta details:not([open]) summary{margin:0}
+#events .eventMeta .eventDate{padding-right:12px;border-right:1px solid var(--edge)}
+#events .yearBlock .extended{font:400 13px Arial,sans-serif;color:var(--dim);white-space:nowrap}
+
+#events .yearSwitch span{white-space:nowrap}
+#events .eventTop{display:block}
+#events #mapLaunch{color:var(--burnt);background:color-mix(in srgb,var(--burnt) 9%,transparent);border-radius:22px;padding:8px 13px}
+#events #mapLaunch:is(:hover,:focus-visible){background:color-mix(in srgb,var(--burnt) 17%,transparent);box-shadow:inset 0 0 0 1px currentColor}
+#events .eventLookup{margin-top:12px}
+@media(max-width:480px){#events .yearBlock{margin-top:14px}}
+@media(max-width:480px){#events .yearSwitch{font-size:clamp(19px,5.6vw,23px);gap:10px;padding:11px 14px}#events .yearSwitch span{font-size:13px;padding-left:10px}}
 .full .yearBlock.folded article{display:none!important}
 .resultRow .foldAll{margin-left:auto;white-space:nowrap;color:var(--forest);background:var(--sage,#e6ede3);border-radius:22px;padding:8px 13px;font:14px Arial;cursor:pointer;border:0}
 .dark .resultRow .foldAll{background:var(--raised)}
@@ -1546,7 +1543,7 @@ header #browse-books[aria-current=page]{box-shadow:0 0 0 2px var(--paper),0 0 0 
  .yearSwitch{padding:10px 14px;gap:10px}
  .yearSwitch span{font-size:13px;padding-left:10px}
  .resultRow .foldAll{font-size:13px;padding:8px 11px}
- #library .resultRow #count{flex-basis:100%;margin-bottom:4px}
+ #library .resultRow #count,#events .resultRow>span:first-child{flex-basis:100%;margin-bottom:4px}
 }
 </style><style>#virtual #allShelves,.dark #virtual #allShelves{background:var(--soft);color:var(--forest);padding:8px 13px;border:0;font:14px Arial;white-space:nowrap}
 #virtual #allShelves:hover,.dark #virtual #allShelves:hover{box-shadow:inset 0 0 0 1px currentColor}
@@ -1771,7 +1768,7 @@ body:not(.full) #summary.slim{display:none}
 #virtual .llControls button{background:var(--sheet);color:var(--ink);border:1px solid #8e9686;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;padding:0;font:20px/1 Arial;box-shadow:0 2px 6px #0002}
 #virtual .llControls button:disabled{opacity:.55}
 #virtual .llControls:not([hidden]){position:static;justify-content:flex-end;padding:5px 12px}
-@media(max-width:700px){#virtual .shelf .volumeRow .volume{width:53px;height:206px}footer a[href="#home"]{display:none}}
+@media(max-width:700px){#virtual .shelf .volumeRow .volume{width:53px;height:206px}footer a[href="#home"]{display:none}footer{flex-direction:column;align-items:flex-start;justify-content:flex-start;row-gap:2px!important;text-align:left}footer .lastUpdate{margin:0}}
 @media(max-width:340px){#virtual .shelf .levelTrack{padding-inline:6px}}
 </style><style>body:not(.full) #reviewGroup,#reviewGroup[hidden],#reviewGroup .submission[hidden]{display:none!important}
 body.full #reviewGroup .year{background:rgba(143,159,113,.18);color:#455734}
@@ -1821,6 +1818,27 @@ body.full #reviewGroup .year{background:rgba(143,159,113,.18);color:#455734}
 #coDetails .coPersonName{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
 #coDetails .genderMark{flex:none;margin-right:8px;color:#778563;font:normal 16px/1 "Segoe UI Symbol","Apple Symbols",sans-serif;margin-top:.29em}
 .dark #coDetails .genderMark{color:#a6b798}
+body.full #library .paper[data-num]{--num-space:40px}
+body.full #library .paper[data-num]>div{margin-inline-start:var(--num-space);min-width:0}
+body.full #library .paper h4[data-num]{position:relative}
+body.full #library .paper h4[data-num]::before{content:"[" attr(data-num) "]";position:absolute;inset-inline-start:calc(-1 * var(--num-space));top:0;font:400 15px/28px Arial,sans-serif;color:var(--burnt);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:720px){
+ body.full #library .paper[data-num]{--num-space:30px}
+ body.full #library .paper h4[data-num]::before{font-size:12px;line-height:25px}
+}
+#library .toolsRow{flex-wrap:wrap}
+#library .paper[data-other] :is(p,em):empty,#refDialog button[hidden]{display:none!important}
+#library .toolsRow .pdfLink{font:600 13px Arial,sans-serif;color:var(--forest);text-decoration:none;border:1px solid var(--edge);border-radius:20px;padding:4px 10px}
+#library .toolsRow .pdfLink:hover{background:var(--soft)}
+#library .year[data-y="other"] button{font-size:clamp(17px,4vw,23px);gap:8px}
+@media(max-width:480px){
+ #controls input::placeholder,#events .eventLookup input::placeholder{font-size:clamp(12px,3.43vw,15px);letter-spacing:-.015em}
+ #controls input:placeholder-shown::-webkit-search-cancel-button,#events .eventLookup input:placeholder-shown::-webkit-search-cancel-button{display:none}
+}
+@media(max-width:359px){
+ body #controls input,#events .eventLookup input{padding-inline:6px}
+ body #controls select,body #events .eventLookup #event-year{font-size:13px;padding-inline:3px}
+}
 #coSvg .hot text{font-weight:bold}
 .coKey{font-size:12px;justify-content:center;gap:6px 16px;flex-wrap:wrap;color:var(--mut)}
 .coKey span:first-letter{color:var(--rust)}
@@ -1923,29 +1941,30 @@ body.full #reviewGroup .year{background:rgba(143,159,113,.18);color:#455734}
 </div>
 <div id="controls"><input type="search" aria-label="Search publications" placeholder="Search papers, journals or authors"><select aria-label="Filter by year"><option value>All years</option></select></div>
 <p role="status" id="count"></p>
-<div id="reviewGroup" class="yearBlock folded" role="region" aria-labelledby="reviewHeading"><h3 id="reviewHeading" class="year" data-total="7 manuscripts">Under review</h3><article class="submission paper"><div><h4>The missing fauna: Accounting for the effects of soil animals in
+<div id="reviewGroup" class="yearBlock folded" role="region" aria-labelledby="reviewHeading"><h3 id="reviewHeading" class="year" data-total="7 manuscripts">Submitted</h3><article class="submission paper"><div><h4>The missing fauna: Accounting for the effects of soil animals in
 established soil biogeochemical models</h4><p>Buchkowski, RW, Lienau, J, Lloyd, G, <b>Godoy, LL</b>, Yoo, J, Ferguson, P, Gills, E, Barreto, C, Mathieu, J, Cameron, EK, Franco, ALC &amp; Brown, G</p><em>Soil Biology and Biochemistry</em></div></article><article class="submission paper"><div><h4>Soil food web biomass and carbon processing in Mediterranean vineyards under contrasting management relative to natural vegetation</h4><p><b>Godoy, LL</b>, do Prado, TJ, Barreto, C, Devault, M, Chauvin, C, Buchkowski, RW &amp; Navia, D</p><em>Soil Biology and Biochemistry</em></div></article><article class="submission paper"><div><h4>Ecological patterns in soil-dwelling Gamasina (Mesostigmata) assemblages across natural vegetation and irrigated fruit crops in the semiarid São Francisco Valley, Brazil</h4><p><b>Godoy, LL</b>, Passos, AFT, Azevendo, EB, Costa-Lima, TC &amp; Castilho, RC</p><em>Journal of Insect Conservation</em></div></article><article class="submission paper"><div><h4>Beneath the Drylands: Diversity and temporal variation of Gamasina Mites (Mesostigmata) Across Land-Use Ecosystems in the Brazilian Caatinga</h4><p>Barros, ARA, <b>Godoy, LL</b>, De La Pava, N, Silva, ES, Moraes, GJ &amp; Castilho, RC</p><em>Applied Soil Ecology</em></div></article><article class="submission paper"><div><h4>Scaling Down to See the Bigger Picture: Taxonomic resolution revealing soil predatory mites as bioindicators in the agroecological transition</h4><p>do Prado, TJ, <b>Godoy, LL</b>, Moraes, GJ, Tixier, MS, Merot, A, Castilho, RC &amp; Navia, D</p><em>Applied Soil Ecology</em> <a class="preprintLink" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7149949" target="_blank" rel="noopener noreferrer">See preprint<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div></article><article class="submission paper"><div><h4>A new species of <i>Gamasellodes</i> Athias-Henriot (Mesostigmata: Ascidae) from the Brazilian Amazon, with morphological and molecular characterization</h4><p>González-Cano, LM, <b>Godoy, LL</b>, Barros, ARA, Tixier, MS &amp; Castilho, RC</p><em>New Zealand Journal of Zoology</em></div></article><article class="submission paper"><div><h4>Soil Gamasina (Mesostigmata) mite communities in a family-farming landscape in the Brazilian Amazon</h4><p>González-Cano, LM, <b>Godoy, LL</b>, Castro, TMMG, Moraes, GJ &amp; Castilho, RC</p><em>Applied Soil Ecology</em></div></article></div>
 <h3 class="year" data-y="2026">2026</h3>
-<article class="paper" data-year="2026" data-short="The first oribatid mite described from the Caatinga" data-shelf="Taxonomy" data-journal="New Zealand Journal of Zoology" data-cover="#803c37" data-doi="10.1002/njz2.70080" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.1002/njz2.70080" target="_blank" rel="noopener">Barren Lives in the Caatinga: A new species of <i>Scheloribates</i> (<i>Bischeloribates</i>) Mahunka, the first oribatid mite described from this Brazilian semiarid region</a></h4><p>Leite, RA, <b>Godoy, LL</b>, Oliveira, AR &amp; Castilho, RC</p><em>New Zealand Journal of Zoology, 53(4), p.e70080.</em><div class="cite"></div></div></article>
-<article class="paper" data-year="2026" data-short="A new Dendroseius from vineyard soils" data-shelf="Taxonomy" data-journal="New Zealand Journal of Zoology" data-cover="#803c37" data-doi="10.1002/njz2.70081" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.1002/njz2.70081" target="_blank" rel="noopener">A new species of <i>Dendroseius</i> (Mesostigmata, Digamasellidae) from vineyard soils in Southern France, with an identification key to the world species</a></h4><p><b>Godoy, LL</b>, do Prado, TJ, Moraes, GJ, Castilho, RC &amp; Navia, D</p><em>New Zealand Journal of Zoology, 53(4), p.e70081.</em><div class="cite"></div></div></article>
-<article class="paper" data-year="2026" data-short="Life cycle of Podocinum sagax on two prey" data-shelf="Ecology" data-journal="Acarologia" data-cover="#305769" data-doi="10.24349/vt72-pyyz" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.24349/vt72-pyyz" target="_blank" rel="noopener">Life cycle of the mite <i>Podocinum sagax</i> (Mesostigmata: Podocinidae) on two distinct prey: the free-living nematode <i>Rhabditella axei</i> (Rhabditidae) and the mite <i>Thyreophagus cracentiseta</i> (Astigmata: Acaridae)</a></h4><p>González-Cano, LM, <b>Godoy, LL</b>, Santos, JC, Moraes, GJ &amp; Castilho, RC</p><em>Acarologia, 66(3), pp.790-799.</em><div class="cite"></div></div></article>
-<article class="paper" data-year="2026" data-short="Symbiotic bacteria against red palm mites" data-shelf="Applied" data-journal="Bragantia" data-cover="#293e55" data-doi="10.1590/1678-4499.20260020" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.1590/1678-4499.20260020" target="_blank" rel="noopener">Acaricidal activity of symbiotic bacteria associated with entomopathogenic nematodes against the red palm mite <i>Raoiella indica</i> Hirst (Acari: Tenuipalpidae)</a></h4><p>González-Cano, LM, <b>Godoy, LL</b>, Chacón-Orozco, JG, Leite, LG, Moraes, GJ &amp; Sato, ME</p><em>Bragantia, 85, p.e20260020.</em><div class="cite"></div></div></article>
-<article class="paper" data-year="2026" data-short="Bisternalis in stingless bee nests" data-shelf="Taxonomy" data-journal="Acarologia" data-cover="#305769" data-doi="10.24349/j9vz-z6j9" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.24349/j9vz-z6j9" target="_blank" rel="noopener">The mesostigmatid mite most commonly associated with stingless bees in southern Brazil: complementary description and generic reassignment to <i>Bisternalis</i> (Mesostigmata: Laelapidae)</a></h4><p><b>Godoy, LL</b>, Da-Costa, T &amp; Castilho, RC</p><em>Acarologia, 66(2), pp.612-630.</em><div class="cite"></div></div></article>
-<article class="paper" data-year="2026" data-short="Weeds and predatory mites in banana farms" data-shelf="Ecology" data-journal="Acarologia" data-cover="#305769" data-doi="10.24349/smsj-tqgo" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.24349/smsj-tqgo" target="_blank" rel="noopener">More than weeds: non-crop plants shape predatory mite communities in banana systems</a></h4><p>González-Cano, LM, <b>Godoy, LL</b>, Lacerda, JDA, Mineiro, JLC, Nomura, ES &amp; Sato, ME</p><em>Acarologia, 66(2), pp.377-393.</em><div class="cite"></div></div></article>
-<article class="paper" data-year="2026" data-short="Oribates et viticulture durable" data-shelf="Applied" data-journal="Phytoma" data-cover="#245141"><time>2026</time><div><h4 lang="fr"><a href="https://phytoma.fr/" target="_blank" rel="noopener">Les acariens oribates : vers une viticulture durable</a></h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Oribatid mites: towards sustainable viticulture</div></details><p>do Prado, TJ, <b>Godoy, LL</b>, Barreto, C &amp; Navia, D</p><em>Phytoma: la santé des végétaux, 787, pp.27-30.</em><div class="cite"></div></div></article>
-<article class="paper" data-year="2026" data-short="A new species of Sphexicozela from Brazil" data-shelf="Taxonomy" data-journal="Acarologia" data-cover="#305769" data-doi="10.24349/q0jg-px66" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.24349/q0jg-px66" target="_blank" rel="noopener">Revisiting the genus <i>Sphexicozela</i> (Winterschmidtiidae): redescription of <i>S. connivens</i> Mahunka and description of a new species from Brazil</a></h4><p><b>Godoy, LL</b>, do Prado, TJ &amp; Navia, D</p><em>Acarologia, 66(1), pp.14-27.</em><div class="cite"></div></div></article>
+<article class="paper" data-year="2026" data-short="The first oribatid mite described from the Caatinga" data-shelf="Taxonomy" data-num="11" data-kind="Research article" data-pdf="https://drive.google.com/file/d/10up1_bOiqmUEI-DkEEpSSg3NFr2Zybhp/view?usp=sharing" data-journal="New Zealand Journal of Zoology" data-cover="#803c37" data-doi="10.1002/njz2.70080" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.1002/njz2.70080" target="_blank" rel="noopener">Barren Lives in the Caatinga: A new species of <i>Scheloribates</i> (<i>Bischeloribates</i>) Mahunka, the first oribatid mite described from this Brazilian semiarid region</a></h4><p>Leite, RA, <b>Godoy, LL</b>, Oliveira, AR &amp; Castilho, RC</p><em>New Zealand Journal of Zoology, 53(4), p.e70080.</em><div class="cite"></div></div></article>
+<article class="paper" data-year="2026" data-short="A new Dendroseius from vineyard soils" data-shelf="Taxonomy" data-num="10" data-kind="Research article" data-pdf="https://drive.google.com/file/d/1rours1nPau3W1IqvyuEmvT4rF-1zh4zP/view?usp=sharing" data-journal="New Zealand Journal of Zoology" data-cover="#803c37" data-doi="10.1002/njz2.70081" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.1002/njz2.70081" target="_blank" rel="noopener">A new species of <i>Dendroseius</i> (Mesostigmata, Digamasellidae) from vineyard soils in Southern France, with an identification key to the world species</a></h4><p><b>Godoy, LL</b>, do Prado, TJ, Moraes, GJ, Castilho, RC &amp; Navia, D</p><em>New Zealand Journal of Zoology, 53(4), p.e70081.</em><div class="cite"></div></div></article>
+<article class="paper" data-year="2026" data-short="Life cycle of Podocinum sagax on two prey" data-shelf="Ecology" data-num="9" data-kind="Research article" data-pdf="https://hal.science/hal-05752288v1/file/Acarologia-66-3-790-799.pdf" data-journal="Acarologia" data-cover="#305769" data-doi="10.24349/vt72-pyyz" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.24349/vt72-pyyz" target="_blank" rel="noopener">Life cycle of the mite <i>Podocinum sagax</i> (Mesostigmata: Podocinidae) on two distinct prey: the free-living nematode <i>Rhabditella axei</i> (Rhabditidae) and the mite <i>Thyreophagus cracentiseta</i> (Astigmata: Acaridae)</a></h4><p>González-Cano, LM, <b>Godoy, LL</b>, Santos, JC, Moraes, GJ &amp; Castilho, RC</p><em>Acarologia, 66(3), pp.790-799.</em><div class="cite"></div></div></article>
+<article class="paper" data-year="2026" data-short="Symbiotic bacteria against red palm mites" data-shelf="Applied" data-num="8" data-kind="Research article" data-pdf="https://www.scielo.br/j/brag/a/V7K5TB8sVVXMKVgjGChtFSs/?format=pdf&amp;lang=en" data-journal="Bragantia" data-cover="#293e55" data-doi="10.1590/1678-4499.20260020" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.1590/1678-4499.20260020" target="_blank" rel="noopener">Acaricidal activity of symbiotic bacteria associated with entomopathogenic nematodes against the red palm mite <i>Raoiella indica</i> Hirst (Acari: Tenuipalpidae)</a></h4><p>González-Cano, LM, <b>Godoy, LL</b>, Chacón-Orozco, JG, Leite, LG, Moraes, GJ &amp; Sato, ME</p><em>Bragantia, 85, p.e20260020.</em><div class="cite"></div></div></article>
+<article class="paper" data-year="2026" data-short="Bisternalis in stingless bee nests" data-shelf="Taxonomy" data-num="7" data-kind="Research article" data-pdf="https://hal.science/hal-05671384v1/document" data-journal="Acarologia" data-cover="#305769" data-doi="10.24349/j9vz-z6j9" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.24349/j9vz-z6j9" target="_blank" rel="noopener">The mesostigmatid mite most commonly associated with stingless bees in southern Brazil: complementary description and generic reassignment to <i>Bisternalis</i> (Mesostigmata: Laelapidae)</a></h4><p><b>Godoy, LL</b>, Da-Costa, T &amp; Castilho, RC</p><em>Acarologia, 66(2), pp.612-630.</em><div class="cite"></div></div></article>
+<article class="paper" data-year="2026" data-short="Weeds and predatory mites in banana farms" data-shelf="Ecology" data-num="6" data-kind="Research article" data-pdf="https://hal.science/hal-05618962v1/document" data-journal="Acarologia" data-cover="#305769" data-doi="10.24349/smsj-tqgo" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.24349/smsj-tqgo" target="_blank" rel="noopener">More than weeds: non-crop plants shape predatory mite communities in banana systems</a></h4><p>González-Cano, LM, <b>Godoy, LL</b>, Lacerda, JDA, Mineiro, JLC, Nomura, ES &amp; Sato, ME</p><em>Acarologia, 66(2), pp.377-393.</em><div class="cite"></div></div></article>
+<article class="paper" data-year="2026" data-short="Oribates et viticulture durable" data-shelf="Applied" data-num="5" data-kind="Popular science article" data-pdf="https://drive.google.com/file/d/1SPjehgoVy9kEUh60K4OdtgssV-RfLiPo/view?usp=sharing" data-journal="Phytoma" data-cover="#245141"><time>2026</time><div><h4 lang="fr"><a href="https://phytoma.fr/" target="_blank" rel="noopener">Les acariens oribates : vers une viticulture durable</a></h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Oribatid mites: towards sustainable viticulture</div></details><p>do Prado, TJ, <b>Godoy, LL</b>, Barreto, C &amp; Navia, D</p><em>Phytoma: la santé des végétaux, 787, pp.27-30.</em><div class="cite"></div></div></article>
+<article class="paper" data-year="2026" data-short="A new species of Sphexicozela from Brazil" data-shelf="Taxonomy" data-num="4" data-kind="Research article" data-pdf="https://repositorio.usp.br/directbitstream/81444e09-b7b0-461f-9a89-1a32c6602c96/3288920-Revisiting_the_genus_Sphexicozela....pdf" data-journal="Acarologia" data-cover="#305769" data-doi="10.24349/q0jg-px66" data-count="0" data-openalex="0" data-annual="[]"><time>2026</time><div><h4><a href="https://doi.org/10.24349/q0jg-px66" target="_blank" rel="noopener">Revisiting the genus <i>Sphexicozela</i> (Winterschmidtiidae): redescription of <i>S. connivens</i> Mahunka and description of a new species from Brazil</a></h4><p><b>Godoy, LL</b>, do Prado, TJ &amp; Navia, D</p><em>Acarologia, 66(1), pp.14-27.</em><div class="cite"></div></div></article>
 <h3 class="year" data-y="2025">2025</h3>
-<article class="paper" data-year="2025" data-short="Oribatid mites as indicators of vineyard soil health" data-shelf="Ecology" data-journal="Applied Soil Ecology" data-cover="#6b4531" data-equal="do Prado, TJ; Godoy, LL" data-doi="10.1016/j.apsoil.2025.106358" data-count="8" data-openalex="8" data-annual="[{&quot;year&quot;:2026,&quot;cited_by_count&quot;:5},{&quot;year&quot;:2025,&quot;cited_by_count&quot;:3}]"><time>2025</time><div><h4><a href="https://doi.org/10.1016/j.apsoil.2025.106358" target="_blank" rel="noopener">Biodiversity of oribatid mites as a tool to monitor soil health in the agroecological transition: Digging deeper into French Mediterranean vineyards</a></h4><p>do Prado, TJ<sup class="equalMark">*</sup>, <b>Godoy, LL</b><sup class="equalMark">*</sup>, Barreto, C, Rajoul, H, Tixier, MS, Merot, A &amp; Navia, D</p><em>Applied Soil Ecology, 214, p.106358.</em><span class="equalNote"><b>*</b> Authors with equal contribution.</span><div class="cite"></div></div></article>
+<article class="paper" data-year="2025" data-short="Oribatid mites as indicators of vineyard soil health" data-shelf="Ecology" data-num="3" data-kind="Research article" data-pdf="https://repositorio.usp.br/directbitstream/da0c50b8-2449-406b-a22d-c585c3278e0f/3262638-Biodiversity_of_oribatid_mites_as_a_tool_to_monitor_soil_health_in_the_agroecological_transition....pdf" data-journal="Applied Soil Ecology" data-cover="#6b4531" data-equal="do Prado, TJ; Godoy, LL" data-doi="10.1016/j.apsoil.2025.106358" data-count="8" data-openalex="8" data-annual="[{&quot;year&quot;:2026,&quot;cited_by_count&quot;:5},{&quot;year&quot;:2025,&quot;cited_by_count&quot;:3}]"><time>2025</time><div><h4><a href="https://doi.org/10.1016/j.apsoil.2025.106358" target="_blank" rel="noopener">Biodiversity of oribatid mites as a tool to monitor soil health in the agroecological transition: Digging deeper into French Mediterranean vineyards</a></h4><p>do Prado, TJ<sup class="equalMark">*</sup>, <b>Godoy, LL</b><sup class="equalMark">*</sup>, Barreto, C, Rajoul, H, Tixier, MS, Merot, A &amp; Navia, D</p><em>Applied Soil Ecology, 214, p.106358.</em><span class="equalNote"><b>*</b> Authors with equal contribution.</span><div class="cite"></div></div></article>
 <h3 class="year" data-y="2023">2023</h3>
-<article class="paper" data-year="2023" data-short="Warming and the soil mite Cosmolaelaps brevistilis" data-shelf="Ecology" data-journal="Entomological Communications" data-cover="#62394d" data-doi="10.37486/2675-1305.ec05024" data-count="0" data-openalex="0" data-annual="[]"><time>2023</time><div><h4><a href="https://doi.org/10.37486/2675-1305.ec05024" target="_blank" rel="noopener">The double-edged sword effect of warming on the soil predatory mite <i>Cosmolaelaps brevistilis</i> (Karg, 1978) (Mesostigmata: Laelapidae)</a></h4><p>Barroso G, Barreto C, Padilha AC, Pazini JB, Santos JC, <b>Godoy LL</b>, Yamamoto PT</p><em>Entomological Communications, 5, pp.ec05024-ec05024.</em><div class="cite"></div></div></article>
-<article class="paper" data-year="2023" data-short="Pesticide effects on Neoseiulus idaeus" data-shelf="Applied" data-journal="Agronomy" data-cover="#4b542d" data-equal="Barroso G; Godoy LL" data-doi="10.3390/agronomy13041061" data-count="7" data-openalex="9" data-annual="[{&quot;year&quot;:2026,&quot;cited_by_count&quot;:1},{&quot;year&quot;:2025,&quot;cited_by_count&quot;:3},{&quot;year&quot;:2024,&quot;cited_by_count&quot;:4},{&quot;year&quot;:2023,&quot;cited_by_count&quot;:1}]"><time>2023</time><div><h4><a href="https://doi.org/10.3390/agronomy13041061" target="_blank" rel="noopener">Predator-unfriendly pesticides harm the beneficial mite <i>Neoseiulus idaeus</i> Denmark &amp; Muma (Acari: Phytoseiidae)</a></h4><p>Barroso G<sup class="equalMark">*</sup>, <b>Godoy LL</b><sup class="equalMark">*</sup>, Iost Filho FH, Yamada M, Santana EDR, Pazini JB, Oliveira LVQ, Yamamoto PT</p><em>Agronomy, 13(4), p.1061.</em><span class="equalNote"><b>*</b> Authors with equal contribution.</span><div class="cite"></div></div></article>
-
+<article class="paper" data-year="2023" data-short="Warming and the soil mite Cosmolaelaps brevistilis" data-shelf="Ecology" data-num="2" data-kind="Research article" data-pdf="https://drive.google.com/file/d/1o57_cH9fbsk7-cNJUXzR0T2uV19Rnt0h/view?usp=sharing" data-journal="Entomological Communications" data-cover="#62394d" data-doi="10.37486/2675-1305.ec05024" data-count="0" data-openalex="0" data-annual="[]"><time>2023</time><div><h4><a href="https://doi.org/10.37486/2675-1305.ec05024" target="_blank" rel="noopener">The double-edged sword effect of warming on the soil predatory mite <i>Cosmolaelaps brevistilis</i> (Karg, 1978) (Mesostigmata: Laelapidae)</a></h4><p>Barroso G, Barreto C, Padilha AC, Pazini JB, Santos JC, <b>Godoy LL</b>, Yamamoto PT</p><em>Entomological Communications, 5, pp.ec05024-ec05024.</em><div class="cite"></div></div></article>
+<article class="paper" data-year="2023" data-short="Pesticide effects on Neoseiulus idaeus" data-shelf="Applied" data-num="1" data-kind="Research article" data-pdf="https://repositorio.usp.br/directbitstream/3059555d-7c99-4212-b801-717cc1909e52/3134924-Predator-Unfriendly%20Pesticides%20Harm%20the%20Beneficial%20Mite%20Neoseiulus%20idaeus%20Denmark%20%26%20Muma%20%28Acari%20Phytoseiidae%29.pdf" data-journal="Agronomy" data-cover="#4b542d" data-equal="Barroso G; Godoy LL" data-doi="10.3390/agronomy13041061" data-count="7" data-openalex="9" data-annual="[{&quot;year&quot;:2026,&quot;cited_by_count&quot;:1},{&quot;year&quot;:2025,&quot;cited_by_count&quot;:3},{&quot;year&quot;:2024,&quot;cited_by_count&quot;:4},{&quot;year&quot;:2023,&quot;cited_by_count&quot;:1}]"><time>2023</time><div><h4><a href="https://doi.org/10.3390/agronomy13041061" target="_blank" rel="noopener">Predator-unfriendly pesticides harm the beneficial mite <i>Neoseiulus idaeus</i> Denmark &amp; Muma (Acari: Phytoseiidae)</a></h4><p>Barroso G<sup class="equalMark">*</sup>, <b>Godoy LL</b><sup class="equalMark">*</sup>, Iost Filho FH, Yamada M, Santana EDR, Pazini JB, Oliveira LVQ, Yamamoto PT</p><em>Agronomy, 13(4), p.1061.</em><span class="equalNote"><b>*</b> Authors with equal contribution.</span><div class="cite"></div></div></article>
+<h3 class="year" data-y="other">Other publications</h3>
+<article class="paper" data-year="2024" data-kind="Thesis" data-other="1" data-pdf="https://drive.google.com/file/d/1GtjoSiYzGDIsKTvS-Lk4YoZJbvbDM3Vy/view?usp=sharing"><time>2024</time><div><h4 lang="fr"><a href="https://institut-agro.docressources.fr/index.php?lvl=notice_display&amp;id=101614" target="_blank" rel="noopener">L’impact des pratiques agroécologiques sur les acariens prédateurs du sol dans les vignobles méditerranéens</a></h4><details class="translation" lang="en"><summary>Translate to English</summary><div>The impact of agroecological practices on soil predatory mites in Mediterranean vineyards.</div></details><p><b>Godoy, LL</b></p><em>L’Institut Agro Montpellier</em><div class="cite"></div></div></article>
 </section>
 <section id="events">
 <div class="eventTop">
 <div class="heading"><h2>Events</h2></div>
 <div class="categories" aria-label="Event filters" role="group"><select id="event-year" aria-label="Filter events by year"><option value>All years</option></select></div>
-<button type="button" id="mapLaunch" hidden aria-haspopup="dialog" aria-label="Open world map of events" title="Open event map"><svg class="expandMap" viewBox="0 0 20 20" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 3h5v5M3 12v5h5M17 3l-6 6M3 17l6-6"/></svg></button></div>
+<button type="button" id="mapLaunch" class="qtext" hidden aria-haspopup="dialog" aria-label="Open world map of events" title="Open event map"><svg class="qicon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.4" ry="9.6"/><path d="M2.5 12h19M4.5 6.4Q12 10 19.5 6.4M4.5 17.6Q12 14 19.5 17.6"/></svg>Map</button></div>
 <p id="event-status" role="status"></p>
 <dialog id="eventAtlas" aria-labelledby="mapTitle">
 <div class="mapHeader"><h3 id="mapTitle">Events around the world</h3><span id="mapScope"></span><button type="button" id="closeMap" aria-label="Close map" autofocus>×</button></div>
@@ -2131,46 +2150,46 @@ established soil biogeochemical models</h4><p>Buchkowski, RW, Lienau, J, Lloyd, 
 </dialog>
 <div data-group="Abstracts">
 <h3 class="year">2026</h3>
-<article><div><small>Abstract</small><h4>Trophic Shifts of Soil Mesofauna along an Agroecological Transition Gradient</h4><p>4th Global Soil Biodiversity Conference (GSB4) · Victoria, Canada</p><details><summary>Authors</summary><b>Godoy, LL</b>; Prado, TJ; Castilho, RC; De Moraes, GJ; Navia, D</details></div></article>
-<article><div><small>Abstract</small><h4>Soil mites revealing the benefits of the agroecological transition in French vineyards biodiversity</h4><p>4th Global Soil Biodiversity Conference (GSB4) · Victoria, Canada</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Barreto, C; Castilho, RC; Moraes, GJ; Merot, A; Tixier, MS; Navia, D</details></div></article>
-<article><div><small>Abstract</small><h4>Agroecological practices shaping soil mite biodiversity in Mediterranean vineyards</h4><p>XVII International Congress of Acarology (ICA) · Montpellier, France</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Rajoul, H; Merot, A; Barreto, C; Moraes, GJ; Castilho, RC; Tixier, MS; Navia, D</details></div></article>
-<article><div><small>Abstract</small><h4>Soil mites in Brazil: small in size, giants in diversity and importance</h4><p>XVII International Congress of Acarology (ICA) · Montpellier, France</p><details><summary>Authors</summary>Castilho, RC; Barros, ARA; Borges, V; Gonzalez-Cano, LM; Braga, A; <b>Godoy, LL</b>; Prado, TJ; Moraes, GJ</details></div></article>
-<article><div><small>Abstract</small><h4>Insights into the role of mites in the soil carbon dynamics in southern French vineyards under an agroecological gradient</h4><p>XVII International Congress of Acarology (ICA) · Montpellier, France</p><details><summary>Authors</summary><b>Godoy, LL</b>; Prado, TJ; Barreto, C; Buchkowski, R; Navia, D</details></div></article>
-<article><div><small>Abstract</small><h4>Shaping Soil Ecosystem Services Providers: Agroecological Practices Drive Mite Communities in Mediterranean Vineyards</h4><p>XIII European Congress of Entomology (ECE) · Tours, France</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Ducros, L; Rajoul, H; Huchot, M; Merot, A; Barreto, C; Moraes, GJ; Castilho, RC; Garcia, L; Charalabidis, A; Kazakou, E; Tixier, MS; Navia, D</details></div></article>
-<article><div><small>Abstract</small><h4 lang="pt-BR"><i>Hypoaspis</i> ou <i>Bisternalis</i>: Qual a identidade do Mesostigmata mais comum em ninhos de abelhas sem ferrão no Sul do Brasil?</h4><details class="translation" lang="en"><summary>Translate to English</summary><div><i>Hypoaspis</i> or <i>Bisternalis</i>? Which mesostigmatid mite is most common in stingless bee nests in southern Brazil?</div></details><p>IX Simpósio Brasileiro de Acarologia (SIBAC) · Nova Petrópolis, Brazil</p><details><summary>Authors</summary><b>Godoy, LL</b>; Da-Costa, T; Castilho, RC</details></div></article>
-<article><div><small>Abstract</small><h4 lang="pt-BR">Uma nova espécie de <i>Asca</i> (Mesostigmata: Ascidae) da Amazônia: um pequeno predador com grande voracidade sobre nematoides</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>A new species of <i>Asca</i> (Mesostigmata: Ascidae) from the Amazon: a small but voracious predator of nematodes</div></details><p>IX Simpósio Brasileiro de Acarologia (SIBAC) · Nova Petrópolis, Brazil</p><details><summary>Authors</summary>Souza, MCS; Gonzalez-Cano, LM; <b>Godoy, LL</b>; Castilho, RC</details></div></article>
+<article data-country="Canada" data-city="Victoria"><div><small>Abstract</small><h4>Trophic Shifts of Soil Mesofauna along an Agroecological Transition Gradient</h4><p>4th Global Soil Biodiversity Conference (GSB4) · Victoria, Canada</p><details><summary>Authors</summary><b>Godoy, LL</b>; Prado, TJ; Castilho, RC; De Moraes, GJ; Navia, D</details></div></article>
+<article data-country="Canada" data-city="Victoria"><div><small>Abstract</small><h4>Soil mites revealing the benefits of the agroecological transition in French vineyards biodiversity</h4><p>4th Global Soil Biodiversity Conference (GSB4) · Victoria, Canada</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Barreto, C; Castilho, RC; Moraes, GJ; Merot, A; Tixier, MS; Navia, D</details></div></article>
+<article data-country="France" data-city="Montpellier"><div><small>Abstract</small><h4>Agroecological practices shaping soil mite biodiversity in Mediterranean vineyards</h4><p>XVII International Congress of Acarology (ICA) · Montpellier, France</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Rajoul, H; Merot, A; Barreto, C; Moraes, GJ; Castilho, RC; Tixier, MS; Navia, D</details></div></article>
+<article data-country="France" data-city="Montpellier"><div><small>Abstract</small><h4>Soil mites in Brazil: small in size, giants in diversity and importance</h4><p>XVII International Congress of Acarology (ICA) · Montpellier, France</p><details><summary>Authors</summary>Castilho, RC; Barros, ARA; Borges, V; Gonzalez-Cano, LM; Braga, A; <b>Godoy, LL</b>; Prado, TJ; Moraes, GJ</details></div></article>
+<article data-country="France" data-city="Montpellier"><div><small>Abstract</small><h4>Insights into the role of mites in the soil carbon dynamics in southern French vineyards under an agroecological gradient</h4><p>XVII International Congress of Acarology (ICA) · Montpellier, France</p><details><summary>Authors</summary><b>Godoy, LL</b>; Prado, TJ; Barreto, C; Buchkowski, R; Navia, D</details></div></article>
+<article data-country="France" data-city="Tours"><div><small>Abstract</small><h4>Shaping Soil Ecosystem Services Providers: Agroecological Practices Drive Mite Communities in Mediterranean Vineyards</h4><p>XIII European Congress of Entomology (ECE) · Tours, France</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Ducros, L; Rajoul, H; Huchot, M; Merot, A; Barreto, C; Moraes, GJ; Castilho, RC; Garcia, L; Charalabidis, A; Kazakou, E; Tixier, MS; Navia, D</details></div></article>
+<article data-country="Brazil" data-city="Nova Petrópolis"><div><small>Abstract</small><h4 lang="pt-BR"><i>Hypoaspis</i> ou <i>Bisternalis</i>: Qual a identidade do Mesostigmata mais comum em ninhos de abelhas sem ferrão no Sul do Brasil?</h4><details class="translation" lang="en"><summary>Translate to English</summary><div><i>Hypoaspis</i> or <i>Bisternalis</i>? Which mesostigmatid mite is most common in stingless bee nests in southern Brazil?</div></details><p>IX Simpósio Brasileiro de Acarologia (SIBAC) · Nova Petrópolis, Brazil</p><details><summary>Authors</summary><b>Godoy, LL</b>; Da-Costa, T; Castilho, RC</details></div></article>
+<article data-country="Brazil" data-city="Nova Petrópolis"><div><small>Abstract</small><h4 lang="pt-BR">Uma nova espécie de <i>Asca</i> (Mesostigmata: Ascidae) da Amazônia: um pequeno predador com grande voracidade sobre nematoides</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>A new species of <i>Asca</i> (Mesostigmata: Ascidae) from the Amazon: a small but voracious predator of nematodes</div></details><p>IX Simpósio Brasileiro de Acarologia (SIBAC) · Nova Petrópolis, Brazil</p><details><summary>Authors</summary>Souza, MCS; Gonzalez-Cano, LM; <b>Godoy, LL</b>; Castilho, RC</details></div></article>
 <h3 class="year">2025</h3>
-<article><div><small>Extended abstract</small><h4 lang="pt-BR">Teoria e Prática na formação docente: construindo saberes</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Theory and practice in teacher education: building knowledge</div></details><p>Encontro PIBID-USP 2025 · Pirassununga, Brazil</p><details><summary>Authors</summary>Almeida; Carvalho, KG; Cunha, LN; Figueiredo, LD; Oliveira, LC; <b>Godoy, LL</b>; Paschoalini, SLV; Mafra, TML; Souza, TS; Jesus, TN; Danelon, BF; Bonzanini, TK</details></div></article>
-<article><div><small>Abstract</small><h4>Soil Mites Tracking Agroecological Transition in Mediterranean Vineyards</h4><p>V Congreso Latinoamericano de Acarología (CLAC) · Curicó, Chile</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Moraes, GJ; Barreto, C; Ducros, L; Rajoul, H; Huchot, M; Castilho, RC; Tixier, MS; Merot, A; Tabary, L; Garcia, L; Navia, D</details></div></article>
+<article data-country="Brazil" data-city="Pirassununga"><div><small>Extended abstract</small><h4 lang="pt-BR">Teoria e Prática na formação docente: construindo saberes</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Theory and practice in teacher education: building knowledge</div></details><p>Encontro PIBID-USP 2025 · Pirassununga, Brazil</p><details><summary>Authors</summary>Almeida; Carvalho, KG; Cunha, LN; Figueiredo, LD; Oliveira, LC; <b>Godoy, LL</b>; Paschoalini, SLV; Mafra, TML; Souza, TS; Jesus, TN; Danelon, BF; Bonzanini, TK</details></div></article>
+<article data-country="Chile" data-city="Curicó"><div><small>Abstract</small><h4>Soil Mites Tracking Agroecological Transition in Mediterranean Vineyards</h4><p>V Congreso Latinoamericano de Acarología (CLAC) · Curicó, Chile</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Moraes, GJ; Barreto, C; Ducros, L; Rajoul, H; Huchot, M; Castilho, RC; Tixier, MS; Merot, A; Tabary, L; Garcia, L; Navia, D</details></div></article>
 <h3 class="year">2024</h3>
-<article><div><small>Abstract</small><h4>What is Going on Under the Charming French Mediterranean Vineyards? Assessing the Effect of Agricultural Practices on Oribatida Mite Communities</h4><p>10th Symposium of the European Association of Acarologists (EURAAC) · Athens, Greece</p><details><summary>Authors</summary><b>Godoy, LL</b>; Prado, TJ; Rajoul, H; Tixier, MS; Merot, A; Seon, N; Barros, ARA; Auger, P; Castilho, RC; Navia, D</details></div></article>
-<article><div><small>Abstract</small><h4>The Agroecological Transition in French Mediterranean Vineyards: How Are Soil Predatory Mite Communities Affected in Different Agricultural Systems?</h4><p>10th Symposium of the European Association of Acarologists (EURAAC) · Athens, Greece</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Rajoul, H; Merot, A; Tixier, MS; Barros, ARA; Auger, P; Navia, D</details></div></article>
+<article data-country="Greece" data-city="Athens"><div><small>Abstract</small><h4>What is Going on Under the Charming French Mediterranean Vineyards? Assessing the Effect of Agricultural Practices on Oribatida Mite Communities</h4><p>10th Symposium of the European Association of Acarologists (EURAAC) · Athens, Greece</p><details><summary>Authors</summary><b>Godoy, LL</b>; Prado, TJ; Rajoul, H; Tixier, MS; Merot, A; Seon, N; Barros, ARA; Auger, P; Castilho, RC; Navia, D</details></div></article>
+<article data-country="Greece" data-city="Athens"><div><small>Abstract</small><h4>The Agroecological Transition in French Mediterranean Vineyards: How Are Soil Predatory Mite Communities Affected in Different Agricultural Systems?</h4><p>10th Symposium of the European Association of Acarologists (EURAAC) · Athens, Greece</p><details><summary>Authors</summary>Prado, TJ; <b>Godoy, LL</b>; Rajoul, H; Merot, A; Tixier, MS; Barros, ARA; Auger, P; Navia, D</details></div></article>
 <h3 class="year">2022</h3>
-<article><div><small>Abstract</small><h4 lang="pt-BR">Risco toxicológico de pesticidas sobre ácaros predadores edáficos: uma abordagem baseada no controle biológico conservativo</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Toxicological risks of pesticides to soil-dwelling predatory mites: a conservation biological control approach</div></details><p>VII Simpósio Brasileiro de Acarologia (SIBAC) 2021 · Online</p><details><summary>Authors</summary>Barroso, Geovanny; Iost Filho, Fernando Henrique; Pazini, Juliano De Bastos; Andrade, Gabriel Erler De; <b>Godoy, LL</b>; Araújo, Tamíris Alves De; Yamamoto, Pedro Takao</details></div></article>
-<article><div><small>Abstract</small><h4 lang="pt-BR">Exposição residual de pesticidas utilizados em soja reduz a longevidade e a oviposição do ácaro predador <i>Neoseiulus idaeus</i> Denmark &amp; Muma</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Exposure to residues of pesticides used in soybean crops reduces longevity and oviposition in the predatory mite <i>Neoseiulus idaeus</i> Denmark &amp; Muma</div></details><p>IX Congresso Brasileiro de Soja (CBSoja) · Foz do Iguaçu, Brazil</p><details><summary>Authors</summary><b>Godoy, LL</b>; Yamada, M; Pazini, JB; Santana, EDR; Yamamoto, PT; Barroso, G</details></div></article>
+<article data-country="Online" data-city=""><div><small>Abstract</small><h4 lang="pt-BR">Risco toxicológico de pesticidas sobre ácaros predadores edáficos: uma abordagem baseada no controle biológico conservativo</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Toxicological risks of pesticides to soil-dwelling predatory mites: a conservation biological control approach</div></details><p>VII Simpósio Brasileiro de Acarologia (SIBAC) 2021 · Online</p><details><summary>Authors</summary>Barroso, Geovanny; Iost Filho, Fernando Henrique; Pazini, Juliano De Bastos; Andrade, Gabriel Erler De; <b>Godoy, LL</b>; Araújo, Tamíris Alves De; Yamamoto, Pedro Takao</details></div></article>
+<article data-country="Brazil" data-city="Foz do Iguaçu"><div><small>Abstract</small><h4 lang="pt-BR">Exposição residual de pesticidas utilizados em soja reduz a longevidade e a oviposição do ácaro predador <i>Neoseiulus idaeus</i> Denmark &amp; Muma</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Exposure to residues of pesticides used in soybean crops reduces longevity and oviposition in the predatory mite <i>Neoseiulus idaeus</i> Denmark &amp; Muma</div></details><p>IX Congresso Brasileiro de Soja (CBSoja) · Foz do Iguaçu, Brazil</p><details><summary>Authors</summary><b>Godoy, LL</b>; Yamada, M; Pazini, JB; Santana, EDR; Yamamoto, PT; Barroso, G</details></div></article>
 <h3 class="year">2021</h3>
-<article><div><small>Abstract</small><h4>Conservation biological control: are the phytosanitary products utilized in soybean crops compatible with the predatory mite <i>Neoseiulus idaeus</i> Denmark &amp; Muma (Acari: Phytoseiidae)?</h4><p>29º Simpósio Internacional de Iniciação Científica e Tecnológica da USP (SIICUSP) · Piracicaba, Brazil</p><details><summary>Authors</summary><b>Godoy, LL</b>; Barroso, G; Santana, EDR; Yamamoto, PT</details></div></article>
+<article data-country="Brazil" data-city="Piracicaba"><div><small>Abstract</small><h4>Conservation biological control: are the phytosanitary products utilized in soybean crops compatible with the predatory mite <i>Neoseiulus idaeus</i> Denmark &amp; Muma (Acari: Phytoseiidae)?</h4><p>29º Simpósio Internacional de Iniciação Científica e Tecnológica da USP (SIICUSP) · Piracicaba, Brazil</p><details><summary>Authors</summary><b>Godoy, LL</b>; Barroso, G; Santana, EDR; Yamamoto, PT</details></div></article>
 <h3 class="year">2018</h3>
-<article><div><small>Abstract</small><h4 lang="pt-BR">Auxílio ao Dimensionamento de Sistemas de Aterramento Através de Interface Gráfica Computacional Usando MATLAB®</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>A MATLAB® graphical user interface to assist in the design of electrical grounding systems</div></details><p>XXX Congresso de Iniciação Científica da UNESP (CIC) · Bauru, Brazil</p><details><summary>Authors</summary><b>Godoy, LL</b>; Goncalves Junior, L</details></div></article>
+<article data-country="Brazil" data-city="Bauru"><div><small>Abstract</small><h4 lang="pt-BR">Auxílio ao Dimensionamento de Sistemas de Aterramento Através de Interface Gráfica Computacional Usando MATLAB®</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>A MATLAB® graphical user interface to assist in the design of electrical grounding systems</div></details><p>XXX Congresso de Iniciação Científica da UNESP (CIC) · Bauru, Brazil</p><details><summary>Authors</summary><b>Godoy, LL</b>; Goncalves Junior, L</details></div></article>
 </div>
-<div data-group="Talks">
+<div data-group="Oral presentations">
 <h3 class="year">2026</h3>
-<article><div><small>Oral presentation</small><h4>Trophic Shifts of Soil Mesofauna along an Agroecological Transition Gradient</h4><p>4th Global Soil Biodiversity Conference (GSB4) · Victoria, Canada</p></div></article>
+<article data-country="Canada" data-city="Victoria"><div><small>Oral presentation</small><h4>Trophic Shifts of Soil Mesofauna along an Agroecological Transition Gradient</h4><p>4th Global Soil Biodiversity Conference (GSB4) · Victoria, Canada</p></div></article>
 <h3 class="year">2024</h3>
-<article><div><small>Oral presentation</small><h4>What is Going on Under the Charming French Mediterranean Vineyards? Assessing the Effect of Agricultural Practices on Oribatida Mite Communities</h4><p>10th Symposium of the European Association of Acarologists (EURAAC) · Athens, Greece</p></div></article>
-<article><div><small>Oral presentation</small><h4 lang="fr">Les acariens prédateurs du sol et les services écosystémiques dans le contexte de transition agroécologique en viticulture</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Predatory soil mites and ecosystem services during the agroecological transition in viticulture</div></details><p>Printemps de Baillarguet 2024 · Montferrier-sur-Lez, France</p></div></article>
+<article data-country="Greece" data-city="Athens"><div><small>Oral presentation</small><h4>What is Going on Under the Charming French Mediterranean Vineyards? Assessing the Effect of Agricultural Practices on Oribatida Mite Communities</h4><p>10th Symposium of the European Association of Acarologists (EURAAC) · Athens, Greece</p></div></article>
+<article data-country="France" data-city="Montferrier-sur-Lez"><div><small>Oral presentation</small><h4 lang="fr">Les acariens prédateurs du sol et les services écosystémiques dans le contexte de transition agroécologique en viticulture</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Predatory soil mites and ecosystem services during the agroecological transition in viticulture</div></details><p>Printemps de Baillarguet 2024 · Montferrier-sur-Lez, France</p></div></article>
 <h3 class="year">2021</h3>
-<article><div><small>Oral presentation</small><h4 lang="pt-BR">Controle biológico conservativo: os produtos fitossanitários utilizados em soja são compatíveis com o ácaro predador <i>Neoseiulus idaeus</i> Denmark &amp; Muma (Acari: Phytoseiidae)?</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Conservation biological control: are the plant protection products used in soybean crops compatible with the predatory mite <i>Neoseiulus idaeus</i> Denmark &amp; Muma (Acari: Phytoseiidae)?</div></details><p>29º Simpósio Internacional de Iniciação Científica e Tecnológica da USP (SIICUSP) · Piracicaba, Brazil</p></div></article>
+<article data-country="Brazil" data-city="Piracicaba"><div><small>Oral presentation</small><h4 lang="pt-BR">Controle biológico conservativo: os produtos fitossanitários utilizados em soja são compatíveis com o ácaro predador <i>Neoseiulus idaeus</i> Denmark &amp; Muma (Acari: Phytoseiidae)?</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Conservation biological control: are the plant protection products used in soybean crops compatible with the predatory mite <i>Neoseiulus idaeus</i> Denmark &amp; Muma (Acari: Phytoseiidae)?</div></details><p>29º Simpósio Internacional de Iniciação Científica e Tecnológica da USP (SIICUSP) · Piracicaba, Brazil</p></div></article>
 <h3 class="year">2019</h3>
-<article><div><small>Oral presentation</small><h4 lang="pt-BR">Alternativas para o controle de pragas urbanas e em hortas caseiras</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Alternative methods for controlling urban pests and pests in home vegetable gardens</div></details><p>Bio na Rua 2019 · Piracicaba, Brazil</p></div></article>
+<article data-country="Brazil" data-city="Piracicaba"><div><small>Oral presentation</small><h4 lang="pt-BR">Alternativas para o controle de pragas urbanas e em hortas caseiras</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Alternative methods for controlling urban pests and pests in home vegetable gardens</div></details><p>Bio na Rua 2019 · Piracicaba, Brazil</p></div></article>
 </div>
 <div data-group="Invited speaker">
 <h3 class="year">2026</h3>
-<article><div><small>Invited speaker</small><h4 lang="pt-BR">Ácaros e Abelhas: Uma Perspectiva sobre Diversidade e Ecologia</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Mites and bees: a perspective on diversity and ecology</div></details><p>IX Simpósio Brasileiro de Acarologia (SIBAC) · Nova Petrópolis, Brazil</p></div></article>
+<article data-country="Brazil" data-city="Nova Petrópolis"><div><small>Invited speaker</small><h4 lang="pt-BR">Ácaros e Abelhas: Uma Perspectiva sobre Diversidade e Ecologia</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Mites and bees: a perspective on diversity and ecology</div></details><p>IX Simpósio Brasileiro de Acarologia (SIBAC) · Nova Petrópolis, Brazil</p></div></article>
 <h3 class="year">2023</h3>
-<article><div><small>Invited speaker</small><h4 lang="fr">Les grandes écoles publiques: pour l&#39;agriculture, l&#39;alimentation et l&#39;environnement</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>France’s public grandes écoles: serving agriculture, food and the environment</div></details><p>Paris International Agricultural Show (SIA) 2023 · Paris, France</p></div></article>
+<article data-country="France" data-city="Paris"><div><small>Invited speaker</small><h4 lang="fr">Les grandes écoles publiques: pour l&#39;agriculture, l&#39;alimentation et l&#39;environnement</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>France’s public grandes écoles: serving agriculture, food and the environment</div></details><p>Paris International Agricultural Show (SIA) 2023 · Paris, France</p></div></article>
 <h3 class="year">2021</h3>
-<article><div><small>Invited speaker</small><h4 lang="pt-BR">Manejo de pragas em hortas</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Pest management in vegetable gardens</div></details><p>Semana de Ecologia Urbana 2021 · PET-Ecologia Esalq-USP · Online</p></div></article>
+<article data-country="Online" data-city=""><div><small>Invited speaker</small><h4 lang="pt-BR">Manejo de pragas em hortas</h4><details class="translation" lang="en"><summary>Translate to English</summary><div>Pest management in vegetable gardens</div></details><p>Semana de Ecologia Urbana 2021 · PET-Ecologia Esalq-USP · Online</p></div></article>
 </div>
 </section>
 <section id="background" hidden>
@@ -2396,15 +2415,6 @@ function scale(v,x=.5,y=.5){
  const old=zoom;zoom=Math.max(.75,Math.min(4,v));
  dx+=W*(1/old-1/zoom)*x;dy+=H*(1/old-1/zoom)*y;view()
 }
-svg.closest('.coMap').addEventListener('wheel',e=>{
- if(!e.deltaY||e.ctrlKey||e.metaKey)return;
- e.preventDefault();
- const box=svg.getBoundingClientRect();
- if(!box.width||!box.height)return;
- const delta=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?box.height:1);
- const unit=v=>Math.max(0,Math.min(1,v));
- scale(zoom*Math.exp(Math.max(-.35,Math.min(.35,-delta*.0023))),unit((e.clientX-box.left)/box.width),unit((e.clientY-box.top)/box.height))
-},{capture:true,passive:false});
 let lastWidth=0;
 q('coMore').onclick=()=>scale(zoom*1.35);q('coLess').onclick=()=>scale(zoom/1.35);q('coFit').onclick=()=>{scale(1);find.value='';detail('')};
 svg.onpointerdown=e=>{slid=false;drag=[e.clientX,e.clientY,dx,dy]};
@@ -2430,6 +2440,7 @@ function draw(){
   W=Math.max(360,W,Math.sqrt(nodes.length/28)*360);
   H=Math.max(Math.min(400,200+nodes.length*10),Math.ceil(nodes.length*5050/W));
  }else H=Math.max(Math.min(490,310+nodes.length*13),Math.ceil(nodes.length*11100/W));
+ if(innerWidth>850)H=Math.round(H*.88);
  svg.style.height=H*lastWidth/W+'px';svg.replaceChildren();view();
  q('coCount').textContent=num(nodes.length-Number(map.has(self)),'co-author')+' · '+num(data.length,'paper');
  const ctx=document.createElement('canvas').getContext('2d');ctx.font='12px Arial';
@@ -2500,7 +2511,7 @@ if(journals.length){
 }
 draw()
 })();
-</script><footer style="flex-wrap:wrap;gap:8px 16px"><span>Lucas L. Godoy</span><small style="font-size:13px;text-transform:none;letter-spacing:normal;font-weight:400">Last updated <time class="lastUpdate" datetime="2026-12-27">27 Dec 2026</time></small><a href="#home">Home ↑</a></footer>
+</script><footer style="flex-wrap:wrap;gap:8px 16px"><span>Lucas L. Godoy</span><small style="font-size:13px;text-transform:none;letter-spacing:normal;font-weight:400">Last updated <time class="lastUpdate" datetime="2026-12-28">28 Dec 2026</time></small><a href="#home">Home ↑</a></footer>
 <script>
 const themeSwitch=document.getElementById('themeSwitch');
 function applyTheme(dark){
@@ -2517,7 +2528,7 @@ themeSwitch.onclick=()=>{
 };
 window.addEventListener('storage',event=>{if(event.key==='godoy-theme')applyTheme(event.newValue==='dark')});
 const get=s=>document.querySelector(s), papers=[...document.querySelectorAll('#library article[data-year]')], year=get('#controls select'), query=get('#controls input');
-for(const y of new Set(papers.map(a=>a.dataset.year)))year.add(new Option(y,y));
+for(const y of [...new Set(papers.map(a=>a.dataset.year))].sort().reverse())year.add(new Option(y,y));
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 for(const paper of papers){
  const cite=paper.querySelector('.cite');
@@ -2526,7 +2537,7 @@ for(const paper of papers){
 function yearBlock(title,items){
  const box=document.createElement('section');
  box.className='yearBlock';
- title.id=title.closest('#library')?'papers-'+title.textContent.trim():'events-'+title.textContent.trim();
+ title.id=title.dataset.y==='other'?'papers-other':title.closest('#library')?'papers-'+title.textContent.trim():'events-'+title.textContent.trim().toLowerCase().replaceAll(' ','-');
  box.setAttribute('aria-labelledby',title.id);
  title.before(box);
  box.append(title,...items);
@@ -2537,7 +2548,7 @@ function showYear(title,n,noun){
  const badge=title.querySelector('.yearSwitch span');if(badge)badge.textContent=title.dataset.total;
 }
 document.querySelectorAll('#library .year[data-y]').forEach(title=>{
- yearBlock(title,papers.filter(a=>a.dataset.year===title.dataset.y));
+ yearBlock(title,papers.filter(a=>(a.dataset.other?'other':a.dataset.year)===title.dataset.y));
 });
 const badgeCredit=document.createElement('p');
 badgeCredit.className='badgeCredit';
@@ -2605,7 +2616,7 @@ function filter(){
  a.hidden=!show||(!document.body.classList.contains('full')&&n>=3);
  if(show)n++;
  }
- document.querySelectorAll('#library .year[data-y]').forEach(el=>showYear(el,papers.filter(a=>!a.hidden&&a.dataset.year===el.dataset.y).length,'publication'));
+ document.querySelectorAll('#library .year[data-y]').forEach(el=>showYear(el,papers.filter(a=>!a.hidden&&(a.dataset.other?'other':a.dataset.year)===el.dataset.y).length,'publication'));
  get('#count').textContent=n?n+' publication'+(n===1?'':'s'):'No matches. Try another term or year.';
 }
 const eventYear=get('#event-year'), eventSection=get('#events');
@@ -2616,35 +2627,48 @@ for(const group of groups){
  let y;
  for(const node of group.children){
   if(node.matches('.year')) y=node.textContent.trim();
-  if(node.matches('article')) entries.push({node,y,category:group.dataset.group});
+  if(node.matches('article')){
+   const venue=node.querySelector('p')?.textContent.trim().split(' · ').pop()||'';
+   const country=node.dataset.country??venue.split(',').pop().trim();
+   const city=node.dataset.city??venue.split(',')[0].trim();
+   entries.push({node,y,category:group.dataset.group,country,city});
+  }
  }
 }
 const headings=new Map();
-for(const y of [...new Set(entries.map(e=>e.y))].sort().reverse()){
- eventYear.add(new Option(y,y));
+for(const y of [...new Set(entries.map(e=>e.y))].sort((a,b)=>b-a))eventYear.add(new Option(y,y));
+for(const category of categories.slice(1)){
+ const items=entries.filter(e=>e.category===category).sort((a,b)=>Number(b.y)-Number(a.y));
  const heading=document.createElement('h3');
  heading.className='year';
- heading.textContent=y;
- headings.set(y,heading);
- eventSection.append(heading);yearBlock(heading,entries.filter(e=>e.y===y).map(e=>e.node));
+ heading.textContent=category;
+ headings.set(category,heading);
+ for(const entry of items){
+  const label=entry.node.querySelector('small');
+  entry.type=label.textContent.trim();
+  const date=document.createElement('time');
+  date.dateTime=entry.y;date.textContent=entry.y;
+  date.className='eventDate';
+  const authors=entry.node.querySelector('details:not(.translation)');
+  label.remove();
+  if(authors){
+   const row=document.createElement('div');row.className='eventMeta';
+   authors.before(row);row.append(date,authors);
+   if(entry.type==='Extended abstract'){
+    const extra=document.createElement('span');extra.className='extended';extra.textContent=entry.type;entry.node.querySelector('p').append(' · ',extra)
+   }
+  }else{
+   const venue=entry.node.querySelector('p');
+   venue.append(' · ',date);
+   if(entry.type==='Extended abstract')venue.append(' · '+entry.type)
+  }
+ }
+ eventSection.append(heading);yearBlock(heading,items.map(e=>e.node));
 }
 groups.forEach(g=>g.remove());
-let activeCategory='All';
-const categoryButtons=categories.map(category=>{
- const button=document.createElement('button');
- button.type='button';
- button.onclick=()=>{activeCategory=category;filterEvents()};
- eventYear.before(button);
- return button;
-});
 const atlas=get('#eventAtlas'),mapDetail=get('#mapDetail');
 
 const outlines=new Map([...atlas.querySelectorAll('[data-country]')].map(p=>[p.dataset.country,p]));
-for(const record of entries){
- const venue=record.node.querySelector('p')?.textContent.trim().split(' · ').pop()||'';
- record.country=record.node.dataset.country||venue.split(',').pop().trim();
- record.city=venue.split(',')[0].trim();
-}
 function updateMap(records){
  const data=new Map();
  for(const e of records){
@@ -2676,7 +2700,7 @@ function updateMap(records){
   const rows=data.get(name);
   const counts=categories.slice(1).map((cat,i)=>{
    const n=rows.filter(e=>e.category===cat).length;
-   return n?n+' '+['abstract','talk','invited talk'][i]+(n===1?'':'s'):'';
+   return n?n+' '+['abstract','oral presentation','invited talk'][i]+(n===1?'':'s'):'';
   }).filter(Boolean);
   const title=document.createElement('strong'),list=document.createElement('ul'),summary=document.createElement('div');
   title.textContent=name;summary.textContent=counts.join(' · ');
@@ -2709,14 +2733,8 @@ function updateMap(records){
   };
  }
  show('');
- const preview=world.cloneNode(true);
- preview.setAttribute('aria-hidden','true');
- preview.removeAttribute('role');preview.removeAttribute('aria-label');
- preview.querySelectorAll('path').forEach(p=>{
-  for(const attr of ['data-country','role','tabindex','aria-label','aria-pressed'])p.removeAttribute(attr);
- });
  const launch=get('#mapLaunch');
- launch.querySelector('.world')?.remove();launch.prepend(preview);launch.hidden=false;
+ launch.hidden=false;
  launch.onclick=()=>atlas.showModal();
  get('#closeMap').onclick=()=>atlas.close();
  atlas.onclose=()=>{selected='';show('')};
@@ -2728,17 +2746,11 @@ function updateMap(records){
 updateMap(entries);
 function filterEvents(){
  const matches=entries.filter(e=>!eventYear.value||e.y===eventYear.value);
- const visible=matches.filter(e=>activeCategory==='All'||e.category===activeCategory);
+ const visible=matches;
 
  for(const entry of entries)entry.node.hidden=!visible.includes(entry);
- for(const [y,h] of headings)showYear(h,visible.filter(e=>e.y===y).length,'entry');
- categoryButtons.forEach((button,i)=>{
-  const category=categories[i];
-  const count=i===0?matches.length:matches.filter(e=>e.category===category).length;
-  button.textContent=category+' ('+count+')';
-  button.setAttribute('aria-pressed',String(category===activeCategory));
- });
- get('#event-status').textContent=visible.length?'':'No entries in this category for '+eventYear.value+'. Choose All or select another year.';
+ for(const [category,h] of headings)showYear(h,visible.filter(e=>e.category===category).length,'entry');
+ get('#event-status').textContent=visible.length?'':'No entries for '+eventYear.value+'. Choose All or select another year.';
 }
 eventYear.onchange=filterEvents;
 filterEvents();
@@ -2761,7 +2773,8 @@ function route(){
 query.oninput=year.onchange=filter;
 window.onhashchange=route;route();
 const indexed=papers.filter(a=>a.dataset.doi);
-get('#total').textContent=papers.length;
+const numberedPapers=papers.filter(a=>!a.dataset.other);
+get('#total').textContent=numberedPapers.length;
 const insight=get('#insights'),dash=get('#dashboard'),historyByDOI=new Map();
 const make=(tag,cls,txt)=>{
  const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el;
@@ -2852,14 +2865,14 @@ function plot(selector,rows,labels,colors){
 }
 const ochre='#cc9e5a',sage='#8f9f71',rust='#a35a50';
 function drawLocal(){
- const years=papers.map(a=>+a.dataset.year);
+ const years=numberedPapers.map(a=>+a.dataset.year);
  plot('#pubplot',seriesYears(Math.min(...years),Math.max(...years)).map(y=>{
-  const list=papers.filter(a=>+a.dataset.year===y);
+  const list=numberedPapers.filter(a=>+a.dataset.year===y);
   const lead=list.filter(a=>a.querySelector('p').textContent.trim().startsWith('Godoy')).length;
   return {y,v:[lead,list.length-lead]};
  }),['First author','Co-author'],[ochre,sage]);
  const dates=entries.map(e=>+e.y);
- plot('#eventplot',seriesYears(Math.min(...dates),Math.max(...dates)).map(y=>({y,v:categories.slice(1).map(c=>entries.filter(e=>+e.y===y&&e.category===c).length)})),['Abstracts','Talks','Invited speaker'],[ochre,sage,rust]);
+ plot('#eventplot',seriesYears(Math.min(...dates),Math.max(...dates)).map(y=>({y,v:categories.slice(1).map(c=>entries.filter(e=>+e.y===y&&e.category===c).length)})),['Abstracts','Oral presentations','Invited speaker'],[ochre,sage,rust]);
 }
 function drawRanking(){
  const host=get('#ranked');host.replaceChildren();
@@ -3211,7 +3224,7 @@ for(const cat of collections){
  label.append(element('span','shelfname',cat),number,element('span','chev'));
  shelf.dataset.wood=cat;
  const section={shelf,number,items:[]};
- for(const a of papers.filter(a=>(a.dataset.shelf||'Applied')===cat)){
+ for(const a of papers.filter(a=>!a.dataset.other&&(a.dataset.shelf||'Applied')===cat)){
   const journal=a.dataset.journal||a.querySelector('em').textContent.split(/,|:/)[0].trim();
   const btn=element('button','volume');btn.type='button';
   const title=a.querySelector('h4').textContent.trim();
@@ -3396,15 +3409,9 @@ window.addEventListener('hashchange',()=>{if(reader.open)reader.close()});</scri
  const key='llg-reading-list-v1',id=a=>a.dataset.doi||a.querySelector('h4').textContent.trim();
  let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
  const active=a=>saved.has(id(a));
- const bar=node('div');bar.id='filterBar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter publications');
- get('#controls').after(bar);
  query.placeholder='Search papers, journals or authors';
- const filters=['',...collections].map(v=>{
-  const btn=button(v||'All',null,'filterShelf',()=>{theme=v;filter()});bar.append(btn);return btn
- });
-
- const savedBtn=button('Saved','save','filterShelf',()=>{savedOnly=!savedOnly;filter()});
- savedBtn.id='savedOnly';savedBtn.setAttribute("aria-label","Show saved papers");savedBtn.title='Saved in this browser';bar.append(savedBtn);
+ const savedBtn=button('Saved','save','filterShelf',()=>{savedOnly=!savedOnly;filter();matchBooks()});
+ savedBtn.id='savedOnly';savedBtn.setAttribute("aria-label","Show saved papers");savedBtn.title='Saved in this browser';
  const results=node('div','resultRow'),counter=get('#count');counter.before(results);
  const clear=button('Reset',null,'qtext',()=>{year.value=query.value=theme='';savedOnly=false;filter();query.focus()});
  const exportRefs=button('References','download','qtext',()=>{
@@ -3422,16 +3429,25 @@ function yearControls(section,row){
  }
  function visible(){return groups.filter(box=>!box.hidden)}
  let prev;
- function sync(key=prev){
+ window.addEventListener('hashchange',()=>{
+  if(location.hash!=='#'+section.id)return;
+  prev=undefined;
+  if(section.id==='library')filter();else filterEvents()
+ });
+ const newest=section===eventSection?null:groups.filter(box=>/^\d{4}$/.test(box.querySelector('.year').textContent.trim()))
+  .sort((a,b)=>Number(b.querySelector('.year').textContent)-Number(a.querySelector('.year').textContent))[0];
+ function sync(key=prev,filtered=false){
   const matches=visible();
-  if(key!==prev){matches.forEach(box=>set(box,box.id!=='reviewGroup'||!!query.value.trim()));prev=key}
+  if(key!==prev){matches.forEach(box=>set(box,filtered||box===newest));prev=key}
   all.hidden=!matches.length;
-  all.textContent=matches.some(box=>box.classList.contains('folded'))?'Expand all':'Collapse all'
+  const expand=matches.some(box=>box.classList.contains('folded'));
+  all.textContent=expand?'Expand all':'Collapse all';
+  all.classList.toggle('closing',!expand)
  }
  for(const box of groups){
   const title=box.querySelector('.year'),toggle=node('button','yearSwitch',title.textContent.trim());
   toggle.type='button';toggle.append(node('span','',title.dataset.total));
-  title.replaceChildren(toggle);set(box,box.id!=='reviewGroup');
+  title.replaceChildren(toggle);set(box,box===newest);
   toggle.onclick=()=>{set(box,box.classList.contains('folded'));sync()}
  }
  all.onclick=()=>{
@@ -3441,16 +3457,10 @@ function yearControls(section,row){
  return sync
 }
 const syncPapers=yearControls(get('#library'),results);
- window.addEventListener('hashchange',()=>{
-  if(location.hash!=='#library')return;
-  const group=get('#reviewGroup');
-  if(group&&!group.classList.contains('folded')&&!query.value.trim())group.querySelector('.yearSwitch').click()
- });
-
  function reference(a){
   const authors=a.querySelector('p').cloneNode(true);authors.querySelectorAll('.equalMark').forEach(el=>el.remove());
   const title=a.querySelector('h4').textContent.trim().replace(/\s+/g,' ');
-  return [authors.textContent.trim(),'('+a.dataset.year+').',title+(/[.?!]$/.test(title)?'':'.'),a.querySelector('em').textContent.trim(),a.querySelector('h4 a').href].join(' ')
+  return [authors.textContent.trim(),'('+a.dataset.year+').',title+(/[.?!]$/.test(title)?'':'.'),a.querySelector('em').textContent.trim(),a.querySelector('h4 a')?.href].filter(Boolean).join(' ')
  }
  const dialog=node('dialog');dialog.id='refDialog';dialog.setAttribute('aria-labelledby','refHeading');
  dialog.innerHTML='<div><h3 id="refHeading">Cite this paper</h3></div><textarea readonly aria-label="Reference"></textarea><div></div>';
@@ -3473,50 +3483,54 @@ const syncPapers=yearControls(get('#library'),results);
    if(active(a))saved.delete(id(a));else saved.add(id(a));
    let stored=true;try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{stored=false}
    toast(active(a)?stored?'Saved in this browser':'Saved for this session':'Removed from saved papers');
-   filter();if(a.hidden)savedBtn.focus()
+   filter();
   });
   saves.set(a,save);
   const cite=button('Cite','cite','qtext',()=>{
-   area.value=currentRef=reference(a);currentLink=a.querySelector('h4 a').href;dialog.showModal();close.focus()
+   area.value=currentRef=reference(a);currentLink=a.querySelector('h4 a')?.href||'';dialog.lastChild.lastElementChild.hidden=!currentLink;dialog.showModal();close.focus()
   });
-  tools.append(node('span','subjectTag',a.dataset.shelf),cite,save);
+  if(!a.dataset.other)a.querySelector('h4').dataset.num=a.dataset.num;
+  tools.append(node('span','subjectTag',[a.dataset.other?a.dataset.year:'',a.dataset.kind].filter(Boolean).join(' · ')),cite);
+  if(a.dataset.pdf){
+   const pdf=node('a','pdfLink','PDF');pdf.href=a.dataset.pdf;pdf.target='_blank';pdf.rel='noopener noreferrer';pdf.title='Open PDF in a new tab';tools.append(pdf)
+  }
   a.querySelector('h4').parentElement.append(tools)
  }
  const basicFilter=filter;
  filter=()=>{
   basicFilter();
   const full=location.hash==='#library';
-  filters.forEach((b,i)=>b.setAttribute('aria-pressed',String((collections[i-1]||'')===theme)));
+
   savedBtn.classList.toggle('hasItems',papers.some(active));savedBtn.setAttribute('aria-pressed',String(savedOnly));savedBtn.lastChild.textContent='Saved ('+papers.filter(active).length+')';
   for(const [a,b] of saves){
    b.lastChild.textContent=active(a)?'Saved':'Save';b.setAttribute('aria-pressed',String(active(a)));
-   if(full&&((savedOnly&&!active(a))||(theme&&a.dataset.shelf!==theme)))a.hidden=true
+   
   }
   if(!full)return;
-  const n=papers.filter(a=>!a.hidden).length;
-  document.querySelectorAll('#library .year[data-y]').forEach(el=>showYear(el,papers.filter(a=>!a.hidden&&a.dataset.year===el.dataset.y).length,'publication'));
-  counter.textContent=n?n+(n===1?' publication':' publications'):savedOnly&&!papers.some(active)?'No saved papers yet. Select Save on a paper to keep it here.':'No matching papers.';
+  const n=numberedPapers.filter(a=>!a.hidden).length,others=papers.filter(a=>a.dataset.other&&!a.hidden).length;
+  document.querySelectorAll('#library .year[data-y]').forEach(el=>showYear(el,papers.filter(a=>!a.hidden&&(a.dataset.other?'other':a.dataset.year)===el.dataset.y).length,'publication'));
+  counter.textContent=[n?n+(n===1?' publication':' publications'):'',others?others+(others===1?' other publication':' other publications'):''].filter(Boolean).join(' · ')||'No matching papers.';
   const review=get('#reviewGroup');
   if(review){
    let found=0;
    for(const entry of review.querySelectorAll('.submission')){
-    entry.hidden=!!(savedOnly||theme||year.value)||!norm(query.value).trim().split(/\s+/).every(w=>norm([...entry.querySelectorAll('h4,p,em')].map(n=>n.textContent).join(' ')+' under review').includes(w));
+    entry.hidden=!!(savedOnly||theme||year.value)||!norm(query.value).trim().split(/\s+/).every(w=>norm([...entry.querySelectorAll('h4,p,em')].map(n=>n.textContent).join(' ')+' submitted').includes(w));
     if(!entry.hidden)found++;
    }
    review.hidden=!found;review.querySelector('.yearSwitch span').textContent=found+(found===1?' manuscript':' manuscripts');
-   if(found)counter.textContent=(n?counter.textContent+' · ':'')+found+' under review';
+   if(found)counter.textContent=(n||others?counter.textContent+' · ':'')+found+' submitted';
   }
-  clear.hidden=!(theme||savedOnly||query.value||year.value);exportRefs.hidden=!n;syncPapers(JSON.stringify([query.value,year.value,theme,savedOnly]))
+  clear.hidden=!(theme||savedOnly||query.value||year.value);exportRefs.hidden=!(n||others);syncPapers(JSON.stringify([query.value,year.value,theme,savedOnly]),!!(query.value.trim()||year.value||theme||savedOnly))
  };
  query.oninput=year.onchange=filter;
- window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();if(!['#library','#virtual'].includes(location.hash)){theme='';savedOnly=false;year.value=query.value=''}
+ window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();if(location.hash!=='#virtual')savedOnly=false;if(!['#library','#virtual'].includes(location.hash)){theme='';savedOnly=false;year.value=query.value=''}
 
   filter();if(location.hash==='#virtual'){bookSearch.value=query.value;matchBooks()}});
  filter();
  const shelfBar=node('div','eventLookup');shelfBar.id='bookSearch';
  const bookSearch=node('input');bookSearch.type='search';bookSearch.placeholder='Search the shelves';bookSearch.setAttribute('aria-label','Search the shelves');
  const clearShelf=button('Show all',null,'qbtn',()=>{theme=year.value=query.value=bookSearch.value='';savedOnly=false;filter();matchBooks()});
- shelfBar.append(bookSearch,clearShelf);get('.vhead').after(shelfBar);
+ shelfBar.append(bookSearch,savedBtn,clearShelf);get('.vhead').after(shelfBar);
  function matchBooks(){
   const words=norm(bookSearch.value).trim().split(/\s+/);
   for(const book of books){
@@ -3548,26 +3562,23 @@ const syncPapers=yearControls(get('#library'),results);
  reader.addEventListener('close',()=>{if(savedOnly)matchBooks()});
  if(location.hash==='#virtual')matchBooks();
  const lookup=node('div','eventLookup'),search=node('input');search.type='search';search.placeholder='Search events, cities or authors';search.setAttribute('aria-label',search.placeholder);
- const reset=button('Reset',null,'qtext',()=>{eventYear.value=search.value='';activeCategory='All';filterEvents();search.focus()});
- lookup.append(search,eventYear);get('.eventTop').after(lookup);
+ const reset=button('Reset',null,'qtext',()=>{eventYear.value=search.value='';filterEvents();search.focus()});
+ const oldFilters=eventYear.parentElement;lookup.append(search,eventYear);oldFilters.remove();get('.eventTop').after(lookup);
  const eventResults=node('div','resultRow'),eventCount=node('span');eventResults.append(eventCount,reset);
  eventSection.querySelector('.yearBlock').before(eventResults);
+ eventResults.append(get('#mapLaunch'));
  const syncEvents=yearControls(eventSection,eventResults);
- const eventText=new Map(entries.map(e=>[e,norm([e.y,e.node.textContent,e.country,e.city].join(' '))]));
+ const eventText=new Map(entries.map(e=>[e,norm([e.y,e.type,e.category,e.node.textContent,e.country,e.city].join(' '))]));
  filterEvents=()=>{
   const words=norm(search.value).trim().split(/\s+/);
   const pool=entries.filter(e=>(!eventYear.value||e.y===eventYear.value)&&words.every(w=>eventText.get(e).includes(w)));
-  const list=pool.filter(e=>activeCategory==='All'||e.category===activeCategory);
+  const list=pool;
   entries.forEach(e=>e.node.hidden=!list.includes(e));
-  headings.forEach((h,y)=>showYear(h,list.filter(e=>e.y===y).length,'entry'));
-  categoryButtons.forEach((b,i)=>{
-   b.textContent=categories[i]+' ('+(i?pool.filter(e=>e.category===categories[i]).length:pool.length)+')';
-   b.setAttribute('aria-pressed',String(activeCategory===categories[i]))
-  });
-  reset.hidden=!(search.value||eventYear.value||activeCategory!=='All');
+  headings.forEach((h,category)=>showYear(h,list.filter(e=>e.category===category).length,'entry'));
+  reset.hidden=!(search.value||eventYear.value);
   get('#event-status').textContent=list.length?'':'No matching events. Try another search or reset the filters.';
   eventCount.textContent=list.length?list.length+(list.length===1?' entry':' entries'):'';
-  syncEvents(JSON.stringify([search.value,eventYear.value,activeCategory]));
+  syncEvents(JSON.stringify([search.value,eventYear.value ]),!!(search.value.trim()||eventYear.value));
   updateMap(list);
  };
  search.oninput=eventYear.onchange=filterEvents;filterEvents();
