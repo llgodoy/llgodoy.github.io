@@ -1533,8 +1533,17 @@ header #browse-books[aria-current=page]{box-shadow:0 0 0 2px var(--paper),0 0 0 
 #events #mapLaunch:is(:hover,:focus-visible){background:color-mix(in srgb,var(--burnt) 17%,transparent);box-shadow:inset 0 0 0 1px currentColor}
 #events .eventLookup{margin-top:12px}
 @media(max-width:480px){#events .yearBlock{margin-top:14px}}
-@media(max-width:480px){#events .yearSwitch{font-size:clamp(19px,5.6vw,23px);gap:10px;padding:11px 14px}#events .yearSwitch span{font-size:13px;padding-left:10px}}
-.full .yearBlock.folded article{display:none!important}
+@media(max-width:480px){#events .yearSwitch{padding:10px 14px}#events .yearSwitch span{font-size:13px;padding-left:10px}}
+.sectionReveal,.sectionItems{display:contents}
+.full .sectionReveal{display:grid;grid-template-rows:1fr;opacity:1;visibility:visible}
+.full .sectionItems{display:block;min-height:0;overflow:hidden;overflow:clip}
+.full .folded>.sectionReveal{grid-template-rows:0fr;opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .full .sectionReveal{transition:grid-template-rows .25s ease,opacity .2s ease,visibility 0s}
+ .full .folded>.sectionReveal{transition:grid-template-rows .25s ease,opacity .18s ease,visibility 0s .25s}
+ .full .yearSwitch:after{transition:transform .22s ease,margin-top .22s ease}
+ .full .yearBlock .year{transition:border-radius .22s ease}
+}
 .resultRow .foldAll{margin-left:auto;white-space:nowrap;color:var(--forest);background:var(--sage,#e6ede3);border-radius:22px;padding:8px 13px;font:14px Arial;cursor:pointer;border:0}
 .dark .resultRow .foldAll{background:var(--raised)}
 .resultRow .foldAll:hover{box-shadow:inset 0 0 0 1px currentColor}
@@ -1573,7 +1582,7 @@ header #browse-books[aria-current=page]{box-shadow:0 0 0 2px var(--paper),0 0 0 
 #dashboard #showCR[aria-pressed=true]{background:#835b20}
 #dashboard #ranked{counter-reset:paper}
 #dashboard .rank{position:relative;padding-left:32px}
-#dashboard .rank:before{counter-increment:paper;content:counter(paper,decimal-leading-zero);position:absolute;left:0;top:12px;font:20px Georgia;color:var(--burnt)}
+#dashboard .rank:before{counter-increment:paper;content:"#" counter(paper);position:absolute;left:0;top:12px;font:20px Georgia;color:var(--burnt)}
 #dashboard .rank a{font-size:16px}
 #dashboard .rankCounts span{font-size:12px;padding:4px 9px}
 #dashboard .metricViews{display:none}
@@ -1782,7 +1791,7 @@ body.full #reviewGroup .year{background:rgba(143,159,113,.18);color:#455734}
 #reviewGroup em+.preprintLink{margin-left:5px}
 .dark #reviewGroup .preprintLink{color:#d4e6bf;background:#8f9f712b}
 #reviewGroup .preprintLink:is(:hover,:focus-visible){border-color:#8f9f71;background:#8f9f7140;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
-@media(max-width:350px){#reviewGroup .yearSwitch{font-size:21px}#reviewGroup .yearSwitch span{font-size:12px}}
+@media(max-width:350px){#reviewGroup .yearSwitch span{font-size:12px}}
 
 </style><style>
 #home .intro{--contact-width:min(100%,298px);min-width:0}
@@ -1830,7 +1839,11 @@ body.full #library .paper h4[data-num]::before{content:"[" attr(data-num) "]";po
 #library .paper[data-other] :is(p,em):empty,#refDialog button[hidden]{display:none!important}
 #library .toolsRow .pdfLink{font:600 13px Arial,sans-serif;color:var(--forest);text-decoration:none;border:1px solid var(--edge);border-radius:20px;padding:4px 10px}
 #library .toolsRow .pdfLink:hover{background:var(--soft)}
-#library .year[data-y="other"] button{font-size:clamp(17px,4vw,23px);gap:8px}
+#library .yearSwitch,#events .yearSwitch{font-size:clamp(17px,4vw,23px);gap:8px}
+@media(max-width:350px){
+ #library .yearSwitch,#events .yearSwitch{padding-inline:10px;gap:6px}
+ #library .yearSwitch span,#events .yearSwitch span{font-size:12px;padding-left:6px}
+}
 @media(max-width:480px){
  #controls input::placeholder,#events .eventLookup input::placeholder{font-size:clamp(12px,3.43vw,15px);letter-spacing:-.015em}
  #controls input:placeholder-shown::-webkit-search-cancel-button,#events .eventLookup input:placeholder-shown::-webkit-search-cancel-button{display:none}
@@ -3447,6 +3460,11 @@ function yearControls(section,row){
  for(const box of groups){
   const title=box.querySelector('.year'),toggle=node('button','yearSwitch',title.textContent.trim());
   toggle.type='button';toggle.append(node('span','',title.dataset.total));
+  const panel=node('div','sectionReveal'),items=node('div','sectionItems');
+  panel.id=title.id+'-entries';
+  toggle.setAttribute('aria-controls',panel.id);
+  items.append(...Array.from(box.children).filter(child=>child!==title));
+  panel.append(items);box.append(panel);
   title.replaceChildren(toggle);set(box,box===newest);
   toggle.onclick=()=>{set(box,box.classList.contains('folded'));sync()}
  }
