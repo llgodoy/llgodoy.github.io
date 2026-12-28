@@ -1269,7 +1269,7 @@ header nav{font-size:16px}
 @media(max-width:680px){
  #events .eventTop .categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
  #events .categories button{grid-column:span 2;padding:9px 2px}
- #events .categories button:nth-child(4),#events .categories #event-year{grid-column:span 3}
+ #events .eventTop .categories button{grid-column:span 3}
  #events .categories #event-year{text-align:center;text-align-last:center;width:100%}
 }
 @media(max-width:480px){
@@ -1336,7 +1336,7 @@ header nav a[aria-current=page]:after,header nav a:hover:after{transform:scaleX(
 .toolsRow [aria-pressed=true] svg{fill:currentColor}
 .subjectTag{font:600 11px Arial;letter-spacing:.08em;color:var(--burnt);margin-right:6px;text-transform:uppercase}
 #controls,.eventLookup{display:flex;gap:10px}
-#controls input,.eventLookup input,#controls select{font:16px Arial;min-width:0;border-radius:12px;border:1px solid var(--edge);color:var(--forest);background-color:var(--sheet);height:46px;padding:9px 12px}
+#controls input,.eventLookup input,#controls select,#events .eventLookup #event-year{font:16px Arial;min-width:0;border-radius:12px;border:1px solid var(--edge);color:var(--forest);background-color:var(--sheet);height:46px;padding:9px 12px}
 #controls input,.eventLookup input{width:100%;flex:1}
 #controls input::placeholder,.eventLookup input::placeholder{color:var(--dim)}
 #filterBar,.resultRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
@@ -1350,6 +1350,14 @@ body:not(.full) :is(#filterBar,.resultRow){display:none}
 .full #library .yearBlock{margin-top:12px}
 .eventLookup{margin-top:18px;align-items:center}
 .eventLookup .qtext{padding:6px}
+@media(max-width:480px){
+ #controls input::placeholder,#events .eventLookup input::placeholder{font-size:clamp(12px,3.43vw,15px);letter-spacing:-.015em}
+ #controls input:placeholder-shown::-webkit-search-cancel-button,#events .eventLookup input:placeholder-shown::-webkit-search-cancel-button{display:none}
+}
+@media(max-width:359px){
+ body #controls input,#events .eventLookup input{padding-inline:6px}
+ body #controls select,body #events .eventLookup #event-year{font-size:13px;padding-inline:3px}
+}
 #events #event-status{margin:12px 0 0;color:var(--dim);font-size:14px}
 #events #event-status:empty{display:none}
 #events .yearBlock{margin-top:16px}
@@ -1400,7 +1408,7 @@ body:not(.full) :is(#filterBar,.resultRow){display:none}
  #filterBar{gap:5px;display:grid;grid-template-columns:auto 1fr 1fr 1fr}
  #filterBar .filterShelf{padding:7px 8px;font-size:13px}
  #savedOnly{grid-column:1/-1;justify-self:start;margin:3px 0 0}
- #controls select{font-size:14px;padding:8px}
+ #controls select,#events .eventLookup #event-year{font-size:14px;padding:8px}
  #controls,.eventLookup{gap:6px}
  #controls input,.eventLookup input{padding:8px 10px}
  .subjectTag{font-size:10px;letter-spacing:.05em;margin-right:2px}
@@ -1810,7 +1818,9 @@ body.full #reviewGroup .year{background:rgba(143,159,113,.18);color:#455734}
 #coSvg .dot{outline:none;-webkit-tap-highlight-color:transparent}
 #coSvg .dot:focus-visible circle,#coSvg .hot circle,#coSvg .dot[aria-pressed=true] circle{stroke:#f7d887;stroke-width:4px;filter:drop-shadow(0 0 3px #ebbf5444)}
 #coSvg .dot[aria-pressed=true]{opacity:1!important}
-#coDetails .genderMark{display:inline-block;margin-left:.32em;color:var(--rust);font:normal .84em Arial;vertical-align:1px}
+#coDetails .coPersonName{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+#coDetails .genderMark{flex:none;margin-right:8px;color:#778563;font:normal 16px/1 "Segoe UI Symbol","Apple Symbols",sans-serif;margin-top:.29em}
+.dark #coDetails .genderMark{color:#a6b798}
 #coSvg .hot text{font-weight:bold}
 .coKey{font-size:12px;justify-content:center;gap:6px 16px;flex-wrap:wrap;color:var(--mut)}
 .coKey span:first-letter{color:var(--rust)}
@@ -1911,7 +1921,7 @@ body.full #reviewGroup .year{background:rgba(143,159,113,.18);color:#455734}
 <div class="panel"><h3>Events by year</h3><div id="eventplot"></div><p>A talk and its published abstract count as two entries.</p></div>
 <div class="panel"><h3>Most cited papers</h3><p>Ranked by Crossref citations</p><div id="ranked"></div></div>
 </div>
-<div id="controls"><input type="search" aria-label="Search publications" placeholder="Search by title, author or journal"><select aria-label="Filter by year"><option value>All years</option></select></div>
+<div id="controls"><input type="search" aria-label="Search publications" placeholder="Search papers, journals or authors"><select aria-label="Filter by year"><option value>All years</option></select></div>
 <p role="status" id="count"></p>
 <div id="reviewGroup" class="yearBlock folded" role="region" aria-labelledby="reviewHeading"><h3 id="reviewHeading" class="year" data-total="7 manuscripts">Under review</h3><article class="submission paper"><div><h4>The missing fauna: Accounting for the effects of soil animals in
 established soil biogeochemical models</h4><p>Buchkowski, RW, Lienau, J, Lloyd, G, <b>Godoy, LL</b>, Yoo, J, Ferguson, P, Gills, E, Barreto, C, Mathieu, J, Cameron, EK, Franco, ALC &amp; Brown, G</p><em>Soil Biology and Biochemistry</em></div></article><article class="submission paper"><div><h4>Soil food web biomass and carbon processing in Mediterranean vineyards under contrasting management relative to natural vegetation</h4><p><b>Godoy, LL</b>, do Prado, TJ, Barreto, C, Devault, M, Chauvin, C, Buchkowski, RW &amp; Navia, D</p><em>Soil Biology and Biochemistry</em></div></article><article class="submission paper"><div><h4>Ecological patterns in soil-dwelling Gamasina (Mesostigmata) assemblages across natural vegetation and irrigated fruit crops in the semiarid São Francisco Valley, Brazil</h4><p><b>Godoy, LL</b>, Passos, AFT, Azevendo, EB, Costa-Lima, TC &amp; Castilho, RC</p><em>Journal of Insect Conservation</em></div></article><article class="submission paper"><div><h4>Beneath the Drylands: Diversity and temporal variation of Gamasina Mites (Mesostigmata) Across Land-Use Ecosystems in the Brazilian Caatinga</h4><p>Barros, ARA, <b>Godoy, LL</b>, De La Pava, N, Silva, ES, Moraes, GJ &amp; Castilho, RC</p><em>Applied Soil Ecology</em></div></article><article class="submission paper"><div><h4>Scaling Down to See the Bigger Picture: Taxonomic resolution revealing soil predatory mites as bioindicators in the agroecological transition</h4><p>do Prado, TJ, <b>Godoy, LL</b>, Moraes, GJ, Tixier, MS, Merot, A, Castilho, RC &amp; Navia, D</p><em>Applied Soil Ecology</em> <a class="preprintLink" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7149949" target="_blank" rel="noopener noreferrer">See preprint<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div></article><article class="submission paper"><div><h4>A new species of <i>Gamasellodes</i> Athias-Henriot (Mesostigmata: Ascidae) from the Brazilian Amazon, with morphological and molecular characterization</h4><p>González-Cano, LM, <b>Godoy, LL</b>, Barros, ARA, Tixier, MS &amp; Castilho, RC</p><em>New Zealand Journal of Zoology</em></div></article><article class="submission paper"><div><h4>Soil Gamasina (Mesostigmata) mite communities in a family-farming landscape in the Brazilian Amazon</h4><p>González-Cano, LM, <b>Godoy, LL</b>, Castro, TMMG, Moraes, GJ &amp; Castilho, RC</p><em>Applied Soil Ecology</em></div></article></div>
@@ -2353,7 +2363,7 @@ function detail(id,fromGraph=false){
  }
  const n=nodes.find(x=>x.id===id);
  el(info,'button','← All co-authors','goBack').onclick=()=>{find.value='';detail('')};
- const heading=el(info,'h3',n.name);
+ const heading=el(info,'h3',n.name,'coPersonName');
  if(n.gender){const mark=el(heading,'span',n.gender==='Female'?'♀':'♂','genderMark');mark.setAttribute('role','img');mark.setAttribute('aria-label',n.gender);mark.title=n.gender}
  if(n.aff)el(info,'p',n.aff);
  if(n.links.length){
@@ -3388,7 +3398,7 @@ window.addEventListener('hashchange',()=>{if(reader.open)reader.close()});</scri
  const active=a=>saved.has(id(a));
  const bar=node('div');bar.id='filterBar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter publications');
  get('#controls').after(bar);
- query.placeholder='Search papers or DOI';
+ query.placeholder='Search papers, journals or authors';
  const filters=['',...collections].map(v=>{
   const btn=button(v||'All',null,'filterShelf',()=>{theme=v;filter()});bar.append(btn);return btn
  });
@@ -3539,8 +3549,8 @@ const syncPapers=yearControls(get('#library'),results);
  if(location.hash==='#virtual')matchBooks();
  const lookup=node('div','eventLookup'),search=node('input');search.type='search';search.placeholder='Search events, cities or authors';search.setAttribute('aria-label',search.placeholder);
  const reset=button('Reset',null,'qtext',()=>{eventYear.value=search.value='';activeCategory='All';filterEvents();search.focus()});
- lookup.append(search,reset);get('.eventTop').after(lookup);
- const eventResults=node('div','resultRow'),eventCount=node('span');eventResults.append(eventCount);
+ lookup.append(search,eventYear);get('.eventTop').after(lookup);
+ const eventResults=node('div','resultRow'),eventCount=node('span');eventResults.append(eventCount,reset);
  eventSection.querySelector('.yearBlock').before(eventResults);
  const syncEvents=yearControls(eventSection,eventResults);
  const eventText=new Map(entries.map(e=>[e,norm([e.y,e.node.textContent,e.country,e.city].join(' '))]));
